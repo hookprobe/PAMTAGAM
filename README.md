@@ -35,9 +35,13 @@ Pods tile space like a crystal, with no gaps and no overlaps:
 - **rings stack in mirrored layers;**
 - **rings join side by side,** and where two rings meet, four body pieces close into a whole **white house**.
 
-| One ring | A neighbourhood: 7 rings, 2 layers, 672 pieces |
-|---|---|
-| ![ring](alternative-research/pamtagam-l14h/solidcraft/views/ring_iso.png) | ![complex](alternative-research/pamtagam-l14h/solidcraft/views/complex_iso.png) |
+<table>
+<tr><th>One ring</th><th>A neighbourhood: 7 rings, 2 layers, 672 pieces</th></tr>
+<tr>
+<td align="center"><img src="alternative-research/pamtagam-l14h/solidcraft/views/ring_iso.png" height="300" alt="one ring"></td>
+<td align="center"><img src="alternative-research/pamtagam-l14h/solidcraft/views/complex_iso.png" height="300" alt="672-piece neighbourhood"></td>
+</tr>
+</table>
 
 ## One geometry, three worlds
 
@@ -47,9 +51,13 @@ Pods tile space like a crystal, with no gaps and no overlaps:
 | 🎮 **Game** | A BUILD · DEFEND · ATTACK puzzle universe. Grow the house, close its open faces, and spot the mirror twin that *almost* fits before the attackers do. |
 | 🏠 **Home** | A full-scale timber house. Each piece is a home-sized module (about 7 m), and modules are placed whole by crane or drone. |
 
-| The original 70 mm toy | The 1:30 kit with rounded edges |
-|---|---|
-| ![toy](docs/history/toy-70mm-figure.jpg) | ![kit](alternative-research/pamtagam-l14h/kit-rounded/views/kitA_pod_iso.png) |
+<table>
+<tr><th>The original 70 mm toy</th><th>The 1:30 kit with rounded edges</th></tr>
+<tr>
+<td align="center"><img src="docs/history/toy-70mm-figure.jpg" height="300" alt="70 mm toy"></td>
+<td align="center"><img src="alternative-research/pamtagam-l14h/kit-rounded/views/kitA_pod_iso.png" height="300" alt="1:30 rounded kit"></td>
+</tr>
+</table>
 
 ## The story so far
 
