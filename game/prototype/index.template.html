@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAMTAGAM Build Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{ /* one dark world, matching the Game UX canvas. Layout: tray | 3D stage | details; stacks under 860px */
+  --bg:#0A0E14; --panel:#111823; --raise:#151D29; --line:#1E2A3A; --line2:#2A3A4F;
+  --text:#E8EEF5; --muted:#9AA8BA; --accent:#4FD1C5; --ok:#8FE7DE; --warn:#FFC861; --info:#8DB8FF;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark }
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.45;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+h1,h2,p{margin:0}
+h2{font-family:var(--display);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:10px 16px;border-bottom:1px solid var(--line)}
+header h1{font-family:var(--display);font-size:18px;letter-spacing:3px}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+.stats{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 22px}
+.stat{display:flex;flex-direction:column;align-items:flex-end}
+.stat span:first-child{font-size:11px;color:var(--muted)}
+.stat span:last-child{font-size:17px}
+</style>
+<header>
+  <h1>PAMTAGAM</h1>
+  <span class="tag">Prototype M1 · Build only · real L14H pieces</span>
+  <div class="stats">
+    <div class="stat"><span>Placed</span><span class="mono" id="st-placed">2/8</span></div>
+    <div class="stat"><span>Time</span><span class="mono" id="st-time">00:00</span></div>
+    <div class="stat"><span>Attempts</span><span class="mono" id="st-att">0</span></div>
+    <div class="stat"><span>Accuracy</span><span class="mono" id="st-acc">–</span></div>
+  </div>
+</header>
+
+<style>
+main{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr) 270px;gap:12px;padding:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.hint{font-size:12px;color:var(--muted)}
+.tray{display:flex;flex-direction:column;gap:8px}
+.piece{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:10px;background:var(--raise);border:1px solid var(--line);text-align:left}
+.piece[aria-pressed="true"]{border-color:var(--accent);background:#16263A}
+.piece .sw{width:14px;height:14px;border-radius:4px;flex-shrink:0}
+.piece b{font-weight:600}
+.piece small{color:var(--muted);font-size:12px;margin-left:auto}
+#stage{position:relative;background:#0D131C;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:320px;display:flex;flex-direction:column}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#tip{position:absolute;left:12px;top:12px;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.dock{margin-top:auto;position:relative;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.dock>*{pointer-events:auto}
+#status{max-width:100%;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;background:var(--panel);border:1px solid var(--line2);text-align:center}
+#status[data-tone="ok"]{background:#0E2A27;border-color:#2C7A71;color:var(--ok)}
+#status[data-tone="warn"]{background:#1F1708;border-color:#5A3E0A;color:var(--warn)}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.controls button{min-width:64px;height:48px;padding:0 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line2)}
+.controls button.go{min-width:130px;background:var(--accent);border-color:var(--accent);color:#06201D;font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.kv span:first-child{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);color:#C3CEDB}
+.chip.tell{border-color:#5A3E0A;background:#1F1708;color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{min-height:44px;padding:0 12px;border-radius:10px;background:var(--raise);border:1px solid var(--line2);font-size:13px}
+.row button[aria-pressed="true"]{border-color:var(--accent);background:#16263A}
+label.check{display:flex;align-items:center;gap:8px;font-size:13px;min-height:32px}
+#log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#C3CEDB}
+#log li{padding-left:10px;border-left:2px solid var(--line2)}
+#done{display:none;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#0E2A27;border:1px solid #2C7A71}
+#done.show{display:flex}
+#done b{font-family:var(--display);font-size:17px;color:var(--ok)}
+@media (max-width:860px){
+  html,body{height:auto}
+  main{grid-template-columns:minmax(0,1fr)}
+  #stage{height:62svh;order:-1}
+  .tray{flex-direction:row;flex-wrap:wrap}
+  .piece{flex:1 1 130px}
+}
+</style>
+<main>
+  <section class="panel" aria-label="Pieces">
+    <h2>Pieces</h2>
+    <p class="hint">Pick a piece, turn it, and fit it into a glowing slot. Twins are mirror images: only one of each pair fits.</p>
+    <div class="tray" id="tray"></div>
+  </section>
+
+  <section id="stage" aria-label="3D build area">
+    <canvas id="view" tabindex="0" aria-label="3D view of the pod. Drag to orbit, pinch or scroll to zoom, tap a glowing slot to target it."></canvas>
+    <div id="tip">Drag to orbit · scroll or pinch to zoom · tap a slot</div>
+    <div class="dock">
+      <div id="status" role="status" aria-live="polite">Pick a piece to start. The white house is already in place.</div>
+      <div class="controls">
+        <button id="b-left" aria-label="Rotate left 60 degrees" title="Q">↺ 60°</button>
+        <button id="b-right" aria-label="Rotate right 60 degrees" title="E">60° ↻</button>
+        <button id="b-flip" title="F">Flip</button>
+        <button id="b-undo">Undo</button>
+        <button id="b-go" class="go" title="Enter">Connect</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Details">
+    <h2>Selected piece</h2>
+    <div class="kv"><span>Piece</span><b id="d-name">none</b></div>
+    <div class="kv"><span>Mirror twin</span><span id="d-twin">–</span></div>
+    <div class="kv"><span>Corners</span><span id="d-n">–</span></div>
+    <div class="chips" id="d-joints"></div>
+    <p class="hint">Amber corners carry a mirror-pair joint. They are the corners to check when two pieces look alike.</p>
+    <h2>Target slot</h2>
+    <div class="row" id="slots"></div>
+    <label class="check"><input type="checkbox" id="guide" checked> Alignment guide (slot turns solid when the piece fits)</label>
+    <div class="row"><button id="b-view">Reset view</button><button id="b-new">New layout</button></div>
+    <div id="done">
+      <b>Pod complete</b>
+      <div class="kv"><span>Time</span><span class="mono" id="r-time"></span></div>
+      <div class="kv"><span>Attempts</span><span class="mono" id="r-att"></span></div>
+      <div class="kv"><span>Spatial accuracy</span><span class="mono" id="r-acc"></span></div>
+      <div class="row"><button id="b-again">Play again</button></div>
+    </div>
+    <h2>Feedback</h2>
+    <ul id="log"></ul>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script id="data">
+const DATA = /*__DATA__*/;
+</script>
+<script id="logic">
+/* Pure puzzle logic: no DOM, no three.js. Orientations are 3x3 matrices. */
+const PG = (function () {
+  const mul = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+  const app = (A, v) => A.map(r => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+  const I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const Ry = k => { const t = k * Math.PI / 3, c = Math.cos(t), s = Math.sin(t); return [[c, 0, s], [0, 1, 0], [-s, 0, c]]; };
+  const FLIP = [[1, 0, 0], [0, -1, 0], [0, 0, -1]];           // turn upside down: 180 degrees about x
+  const GROUP = [];                                             // 12 orientations: 6 turns x flip
+  for (let f = 0; f < 2; f++) for (let k = 0; k < 6; k++) GROUP.push({ k, f, M: mul(Ry(k), f ? FLIP : I) });
+  const mean = P => P.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0]).map(x => x / P.length);
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  function prep(data) {                                         // centre the pod; local vertices about each piece's centroid
+    const all = []; for (const id in data.pieces) all.push(...data.pieces[id].V);
+    const c0 = mean(all), P = {};
+    for (const id in data.pieces) {
+      const d = data.pieces[id], W = d.V.map(v => sub(v, c0)), c = mean(W);
+      P[id] = { id, twin: d.twin, c, L: W.map(v => sub(v, c)), F: d.F, N: d.N, J: d.J };
+    }
+    return P;
+  }
+  function fits(P, piece, Q, slot, eps = 0.02) {                // convex pieces: equal vertex sets means equal solids
+    const a = P[piece].L.map(v => app(Q, v)), b = P[slot].L; if (a.length !== b.length) return false;
+    const used = new Array(b.length).fill(false);
+    return a.every(p => { const j = b.findIndex((q, i) => !used[i] && Math.abs(p[0] - q[0]) < eps && Math.abs(p[1] - q[1]) < eps && Math.abs(p[2] - q[2]) < eps); if (j < 0) return false; used[j] = true; return true; });
+  }
+  function solve(P, piece, Q, slot) {                           // fewest presses (flip first, then turns) that make it fit
+    let best = null;
+    for (const g of GROUP) if (fits(P, piece, mul(g.M, Q), slot)) {
+      const cost = Math.min(g.k, 6 - g.k) + g.f;
+      if (!best || cost < best.cost) best = { flip: !!g.f, steps: g.k <= 3 ? g.k : g.k - 6, cost };
+    }
+    return best;
+  }
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const shuffle = (xs, r) => { xs = xs.slice(); for (let i = xs.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[xs[i], xs[j]] = [xs[j], xs[i]]; } return xs; };
+  function deal(P, start, seed) {                               // same seed, same layout
+    const r = rng(seed), open = Object.keys(P).filter(id => !start.includes(id)), Q = {};
+    for (const id of open) { const opts = GROUP.filter(g => !fits(P, id, g.M, id)); Q[id] = opts[Math.floor(r() * opts.length)].M; }
+    const letters = {}; shuffle(open, r).forEach((id, i) => letters[id] = String.fromCharCode(65 + i));
+    return { Q, letters, tray: shuffle(open, r) };
+  }
+  const touching = (data, id) => data.contacts.filter(c => c.includes(id)).map(c => c[0] === id ? c[1] : c[0]);
+  return { mul, app, I, Ry, FLIP, GROUP, prep, fits, solve, rng, deal, touching };
+})();
+if (typeof module !== 'undefined') module.exports = PG;
+</script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const P = PG.prep(DATA), IDS = Object.keys(P), START = ['ESA', 'SAM'].filter(id => P[id]);
+  const FAM = { ESA: '#E8EEF5', SAM: '#E8EEF5', FLO: '#6EA8FE', LEX: '#6EA8FE', OMO: '#4FD1C5', OSO: '#4FD1C5', WEI: '#9B8CFF', CHI: '#9B8CFF' };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let S;
+
+  /* ---------- game state ---------- */
+  function newGame(seed) {
+    const d = PG.deal(P, START, seed);
+    S = { seed, placed: new Set(START), Q: d.Q, letters: d.letters, tray: d.tray, sel: null, slot: null, attempts: 0, correct: 0, miss: {}, hist: [], t0: null, t1: null, log: [] };
+    say('Pick a piece to start. The white house is already in place.'); sync(true);
+  }
+  const openSlots = () => IDS.filter(id => !S.placed.has(id) && PG.touching(DATA, id).some(n => S.placed.has(n))).sort((a, b) => S.letters[a] < S.letters[b] ? -1 : 1);
+  const tellers = id => P[id].J.filter(j => DATA.mirror[j]);
+  function say(text, tone) { const el = $('status'); el.textContent = text; el.dataset.tone = tone || ''; if (S && tone !== undefined) { S.log.unshift(text); S.log.length = Math.min(S.log.length, 5); } }
+  function pick(id) { S.sel = id; if (!S.slot || S.placed.has(S.slot)) S.slot = openSlots()[0] || null; say(`${id} selected. Turn it until it matches slot ${S.letters[S.slot] || ''}, then press Connect.`); sync(); }
+  function turn(k) { if (!S.sel) return say('Pick a piece first.'); S.Q[S.sel] = PG.mul(PG.Ry(k), S.Q[S.sel]); sync(); }
+  function flip() { if (!S.sel) return say('Pick a piece first.'); S.Q[S.sel] = PG.mul(PG.FLIP, S.Q[S.sel]); sync(); }
+  function connect() {
+    if (S.placed.size === IDS.length) return;
+    if (!S.sel) return say('Pick a piece first.');
+    if (!S.slot) return say('Tap a glowing slot to target it.');
+    if (!S.t0) S.t0 = Date.now();
+    S.attempts++;
+    const p = S.sel, s = S.slot, L = S.letters[s];
+    if (PG.fits(P, p, S.Q[p], s)) {
+      S.correct++; S.hist.push({ id: p, Q: S.Q[p] }); S.placed.add(p); S.tray = S.tray.filter(x => x !== p); S.sel = null; S.slot = openSlots()[0] || null;
+      if (S.placed.size === IDS.length) { S.t1 = Date.now(); say('Pod complete. Every joint is seated.', 'ok'); }
+      else say(`Snap. ${p} is seated in slot ${L}.`, 'ok');
+    } else if (p === s) {
+      S.miss[p] = (S.miss[p] || 0) + 1; const h = PG.solve(P, p, S.Q[p], s);
+      const how = [h.flip ? 'flip it' : '', h.steps ? `turn ${Math.abs(h.steps)} × 60° ${h.steps > 0 ? 'right' : 'left'}` : ''].filter(Boolean).join(', then ');
+      say(S.miss[p] > 1 ? `Right piece for slot ${L}. Hint: ${how}.` : `Right piece for slot ${L}, wrong orientation. Keep turning.`, 'warn');
+    } else if (P[p].twin === s) {
+      const i = P[p].J.findIndex((j, k) => j !== P[s].J[k]);
+      say(`Rejected. ${p} is the mirror twin of the piece for slot ${L}: it carries ${P[p].J[i]} where the slot needs ${P[s].J[i]}.`, 'warn');
+    } else if (P[p].L.length !== P[s].L.length) say(`Rejected. ${p} has ${P[p].L.length} corners and slot ${L} has ${P[s].L.length}.`, 'warn');
+    else say(`Rejected. The corner joints of ${p} do not match slot ${L}.`, 'warn');
+    sync();
+  }
+  function undo() { const h = S.hist.pop(); if (!h) return say('Nothing to undo.'); S.placed.delete(h.id); S.tray.push(h.id); S.Q[h.id] = h.Q; S.t1 = null; S.sel = h.id; S.slot = h.id; say(`${h.id} taken back out.`); sync(); }
+
+  /* ---------- 3D ---------- */
+  const canvas = $('view'), stage = $('stage');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 0.5, 300);
+  scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x1a2230, 0.95));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(14, 26, 18); scene.add(sun);
+  const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+  function geom(p) {
+    const pos = [], nor = [];
+    p.F.forEach((f, fi) => {
+      const n = V3(p.N[fi]), a = V3(p.L[f[0]]), b = V3(p.L[f[1]]), c = V3(p.L[f[2]]);
+      const order = b.clone().sub(a).cross(c.clone().sub(a)).dot(n) < 0 ? f.slice().reverse() : f;
+      for (let i = 1; i < order.length - 1; i++) for (const k of [order[0], order[i], order[i + 1]]) { pos.push(...p.L[k]); nor.push(...p.N[fi]); }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    return g;
+  }
+  const O = {};                                                 // per piece: solid (the piece) and ghost (its slot)
+  for (const id of IDS) {
+    const p = P[id], g = geom(p), eg = new THREE.EdgesGeometry(g, 1);
+    const solid = new THREE.Group();
+    solid.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: FAM[id] || '#C3CEDB', roughness: 0.75, metalness: 0.05, flatShading: true })));
+    solid.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x0a0e14 })));
+    p.J.forEach((j, i) => { if (DATA.mirror[j]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffb020 })); m.position.copy(V3(p.L[i])); solid.add(m); } });
+    const fill = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x4fd1c5, transparent: true, opacity: 0.08, depthWrite: false }));
+    const line = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x4fd1c5, transparent: true, opacity: 0.5 }));
+    const ghost = new THREE.Group(); ghost.add(fill, line); ghost.position.copy(V3(p.c)); fill.userData.slot = id;
+    scene.add(solid, ghost); O[id] = { solid, ghost, fill, line, toPos: V3(p.c), toQ: new THREE.Quaternion() };
+  }
+  const quat = M => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().set(M[0][0], M[0][1], M[0][2], 0, M[1][0], M[1][1], M[1][2], 0, M[2][0], M[2][1], M[2][2], 0, 0, 0, 0, 1));
+  function hover(slot) {                                        // where the selected piece floats: just outside its target slot
+    if (!slot) return new THREE.Vector3(14, 1.5, 0);
+    const c = V3(P[slot].c), d = new THREE.Vector3(c.x, 0, c.z); if (d.length() < 0.5) d.set(1, 0, 0);
+    return c.add(d.normalize().multiplyScalar(10)).add(new THREE.Vector3(0, 1.5, 0));
+  }
+  function layout(jump) {
+    const open = openSlots(), aligned = S.sel && S.slot && $('guide').checked && PG.fits(P, S.sel, S.Q[S.sel], S.slot);
+    for (const id of IDS) {
+      const o = O[id], placed = S.placed.has(id), sel = S.sel === id;
+      o.solid.visible = placed || sel; o.ghost.visible = !placed;
+      o.toPos = placed ? V3(P[id].c) : hover(S.slot); o.toQ = placed ? new THREE.Quaternion() : quat(S.Q[id]);
+      if (jump || still || !o.solid.visible) { o.solid.position.copy(o.toPos); o.solid.quaternion.copy(o.toQ); }
+      const isOpen = open.includes(id), tgt = S.slot === id;
+      o.state = tgt ? (aligned ? 'fit' : 'target') : isOpen ? 'open' : 'far';
+      o.line.material.color.set(o.state === 'fit' ? 0x8fe7de : tgt ? 0xffffff : 0x4fd1c5);
+      o.line.material.opacity = o.state === 'far' ? 0.14 : tgt ? 1 : 0.55;
+      o.fill.material.opacity = o.state === 'fit' ? 0.5 : tgt ? 0.2 : isOpen ? 0.08 : 0;
+    }
+  }
+  const cam = { th: 0.75, ph: 1.12, r: 44 }, HOME = { ...cam };
+  function place() { camera.position.set(cam.r * Math.sin(cam.ph) * Math.sin(cam.th), cam.r * Math.cos(cam.ph), cam.r * Math.sin(cam.ph) * Math.cos(cam.th)); camera.lookAt(0, 0, 0); }
+  function size() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(stage); size();
+  function frame(t) {
+    for (const id of IDS) { const o = O[id]; if (!o.solid.visible) continue; o.solid.position.lerp(o.toPos, 0.2); o.solid.quaternion.slerp(o.toQ, 0.25); if (o.state === 'target' && !still) o.fill.material.opacity = 0.16 + 0.08 * Math.sin(t / 260); }
+    place(); renderer.render(scene, camera); requestAnimationFrame(frame);
+  }
+  /* orbit, zoom, tap */
+  const ptr = new Map(); let moved = 0, pinch = 0;
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) moved = 0; pinch = 0; });
+  canvas.addEventListener('pointermove', e => {
+    const a = ptr.get(e.pointerId); if (!a) return; const dx = e.clientX - a[0], dy = e.clientY - a[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptr.size === 1) { moved += Math.abs(dx) + Math.abs(dy); cam.th -= dx * 0.008; cam.ph = Math.min(Math.PI - 0.15, Math.max(0.15, cam.ph - dy * 0.008)); }
+    else if (ptr.size === 2) { const [p, q] = [...ptr.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch) cam.r = Math.min(90, Math.max(22, cam.r * pinch / d)); pinch = d; moved = 99; }
+  });
+  const ray = new THREE.Raycaster();
+  function lift(e) {
+    const had = ptr.delete(e.pointerId); pinch = 0; if (!had || moved > 8 || e.type !== 'pointerup') return;
+    const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
+    const open = openSlots(), hit = ray.intersectObjects(open.map(id => O[id].fill))[0];
+    if (hit) { S.slot = hit.object.userData.slot; say(`Slot ${S.letters[S.slot]} targeted.`); sync(); }
+  }
+  canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('wheel', e => { e.preventDefault(); cam.r = Math.min(90, Math.max(22, cam.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+
+  /* ---------- panels ---------- */
+  const fmt = ms => { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const acc = () => S.attempts ? Math.round(100 * S.correct / S.attempts) + '%' : '–';
+  function clock() { $('st-time').textContent = fmt(S.t0 ? (S.t1 || Date.now()) - S.t0 : 0); }
+  function el(tag, props, kids) { const n = Object.assign(document.createElement(tag), props || {}); (kids || []).forEach(k => n.append(k)); return n; }
+  function sync(jump) {
+    layout(jump);
+    $('st-placed').textContent = `${S.placed.size}/${IDS.length}`; $('st-att').textContent = S.attempts; $('st-acc').textContent = acc(); clock();
+    $('tray').replaceChildren(...S.tray.map(id => {
+      const b = el('button', { className: 'piece', type: 'button', onclick: () => pick(id) }, [el('span', { className: 'sw' }), el('b', { textContent: id }), el('small', { textContent: P[id].L.length + ' corners' })]);
+      b.firstChild.style.background = FAM[id] || '#C3CEDB'; b.setAttribute('aria-pressed', S.sel === id); return b;
+    }));
+    if (!S.tray.length) $('tray').append(el('p', { className: 'hint', textContent: 'All pieces placed.' }));
+    const p = S.sel && P[S.sel];
+    $('d-name').textContent = p ? p.id : 'none'; $('d-twin').textContent = p ? p.twin : '–'; $('d-n').textContent = p ? p.L.length : '–';
+    $('d-joints').replaceChildren(...(p ? p.J.slice().sort().map(j => el('span', { className: 'chip' + (DATA.mirror[j] ? ' tell' : ''), textContent: j, title: DATA.mirror[j] ? 'mirror of ' + DATA.mirror[j] : '' })) : []));
+    const open = openSlots();
+    $('slots').replaceChildren(...open.map(id => { const b = el('button', { type: 'button', textContent: 'Slot ' + S.letters[id], onclick: () => { S.slot = id; sync(); } }); b.setAttribute('aria-pressed', S.slot === id); return b; }));
+    if (!open.length) $('slots').append(el('p', { className: 'hint', textContent: 'No open slots.' }));
+    $('log').replaceChildren(...S.log.map(t => el('li', { textContent: t })));
+    const done = S.placed.size === IDS.length; $('done').classList.toggle('show', done);
+    if (done) { $('r-time').textContent = fmt(S.t1 - S.t0); $('r-att').textContent = S.attempts; $('r-acc').textContent = acc(); }
+    $('b-undo').disabled = !S.hist.length; $('b-go').disabled = done;
+  }
+  $('b-left').onclick = () => turn(-1); $('b-right').onclick = () => turn(1); $('b-flip').onclick = flip; $('b-go').onclick = connect; $('b-undo').onclick = undo;
+  $('b-view').onclick = () => Object.assign(cam, HOME); $('guide').onchange = () => sync();
+  $('b-new').onclick = $('b-again').onclick = () => newGame(S.seed + 1);
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase();
+    if (k === 'q') turn(-1); else if (k === 'e') turn(1); else if (k === 'f') flip(); else if (k === 'enter' && e.target.tagName !== 'BUTTON') connect();
+  });
+  setInterval(clock, 500);
+  newGame(1); requestAnimationFrame(frame);
+  window.__pg = { get S() { return S; }, pick, turn, flip, connect, P };   // for automated checks
+})();
+</script>
+</body>
+</html>

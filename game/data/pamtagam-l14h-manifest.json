@@ -13,7 +13,8 @@
    "zc": 4.6437,
    "tip": null
   },
-  "allowedOrientations": "60-degree steps about y, plus mirror (twin)"
+  "allowedOrientations": "60-degree steps about y, plus mirror (twin)",
+  "geometryHash": "3a7cabbb1091"
  },
  "jointTypes": [
   {

@@ -1,6 +1,10 @@
-"""M0: machine-readable geometry manifest for the L14H pieces (game data)."""
-import sys, json, itertools, numpy as np
-R = sys.argv[1]
+"""Build game/data/pamtagam-l14h-manifest.json from the L14H generator (the single source of the piece geometry).
+usage: python3 game/scripts/build_manifest.py [repo root]      needs numpy, scipy, shapely
+Prints what changed against the manifest already on disk."""
+import sys, os, json, hashlib, itertools, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.join(HERE, '..', 'data', 'pamtagam-l14h-manifest.json')
 sys.path[:0] = [R + '/alternative-research/pamtagam-l14h', R + '/generator']
 from l14h_generator import build
 from l14h_joints import types, corner_edges, key
@@ -58,8 +62,23 @@ out = dict(meta=dict(name='PAMTAGAM L14H geometry manifest', version='0.1', unit
                      allowedOrientations='60-degree steps about y, plus mirror (twin)'),
            jointTypes=list(jt.values()), pieceTypes=list(pieces.values()), podContacts=contacts, podExteriorFaces=exterior,
            house=dict(pieces=['ESA', 'SAM'], note='the white house forms where two rings meet: ESA, SAM, ESA, SAM'))
-json.dump(out, open('pamtagam-l14h-manifest.json', 'w'), indent=1)
+out['meta']['geometryHash'] = hashlib.sha1(json.dumps([[p['id'], p['vertices'], [c['jointType'] for c in p['corners']]] for p in out['pieceTypes']]).encode()).hexdigest()[:12]
+old = json.load(open(OUT)) if os.path.exists(OUT) else None
+os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(out, open(OUT, 'w'), indent=1)
+if old is None: print('new manifest')
+elif old['meta'].get('geometryHash') == out['meta']['geometryHash']: print('geometry unchanged', out['meta']['geometryHash'])
+else:
+    print('GEOMETRY CHANGED', old['meta'].get('geometryHash'), '->', out['meta']['geometryHash'])
+    if len(old['jointTypes']) != len(out['jointTypes']): print('  joint types', len(old['jointTypes']), '->', len(out['jointTypes']))
+    op = {p['id']: p for p in old['pieceTypes']}
+    for p in out['pieceTypes']:
+        q = op.get(p['id'])
+        if q is None: print('  new piece', p['id']); continue
+        a, b = [c['jointType'] for c in q['corners']], [c['jointType'] for c in p['corners']]
+        if a != b: print('  %s corner joints %s -> %s' % (p['id'], a, b))
+        if abs(q['volume'] - p['volume']) > 1e-4: print('  %s volume %.4f -> %.4f' % (p['id'], q['volume'], p['volume']))
+    for i in set(op) - {p['id'] for p in out['pieceTypes']}: print('  removed piece', i)
 print('joint types', len(jt), 'corners', n)
 for j in jt.values(): print(j)
 for p in pieces.values(): print(p['id'], len(p['vertices']), 'v', len(p['faces']), 'f', len(p['edges']), 'e', p['volume'], [c['jointType'] for c in p['corners']])
-print('contacts', len(contacts), 'exterior faces', len(exterior)); print(tid)
+print('contacts', len(contacts), 'exterior faces', len(exterior)); 
