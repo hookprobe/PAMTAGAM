@@ -6,7 +6,7 @@
 
 A modular building system by **Andrei Toma**. Eight mirror-twin pieces lock into pods, rings, towers and whole neighbourhoods, at any scale from a 70 mm toy to a 10 m timber house.
 
-![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)
+![Licence: personal and educational use](https://img.shields.io/badge/licence-personal%20%26%20educational%20use-blue)
 ![Status](https://img.shields.io/badge/status-prototyping-orange)
 ![Scales](https://img.shields.io/badge/scales-toy%20%C2%B7%20game%20%C2%B7%20home-2E86C1)
 
@@ -126,21 +126,24 @@ The CAD is built and checked in [SolidCraft](https://solidcraft.io). The models 
 - [ ] Browser game vertical slice
 - [ ] Full-scale module connectors and a structural check
 
-## Open source
+## Licence
 
-PAMTAGAM is **free and open source** under the **GNU Affero General Public License v3.0 or later** ([LICENSE](LICENSE)). That covers the code, the CAD models, the print files and the documentation.
+PAMTAGAM is **free to play, use and study at home and in education**. It is not open source. It is published under the **PAMTAGAM Personal and Educational Use Licence 1.0** ([LICENSE](LICENSE)), which covers the code, the CAD models, the print files and the documentation.
 
-You may use, study, change and share it, including commercially. In return:
-- **Credit:** credit "PAMTAGAM by Andrei Toma".
-- **Share alike:** if you share a changed version, or offer it to people over a network (an app, a website, a game server), you must publish your changes under the same licence.
+- **At home:** run it, play it, study it and change your own private copy.
+- **In education:** schools, universities, teachers and students may use it free of charge, and may give unchanged official copies to their own students and staff.
+- **Not allowed:** sharing or publishing changed versions, and selling objects made from the designs.
+- **Commercial use needs permission:** selling it, paid training, commercial hosting or building it into a product requires a separate licence. Contact Andrei Toma through GitHub ([@homepods](https://github.com/homepods)).
 
-**Trademarks:** the AGPL covers the files, not the names. "PAMTAGAM" and the logo, and the registered HOMEPOD trademark (OSIM no. 155531), are not licensed for use as a brand. You can build the designs; please don't sell them under these names without asking.
+The licence text is under legal review and may be replaced by a later version.
+
+**Trademarks:** the licence covers the files, not the names. "PAMTAGAM" and the logo, and the registered HOMEPOD trademark (OSIM no. 155531), are not licensed for use as a brand. You can build the designs for yourself; the names are not yours to use on a product.
 
 **Safety:** physical products made from these files are not certified toys or building products. Anyone who makes them is responsible for testing them before use or sale (for example EN71 / ASTM F963 for toys).
 
 ## Support PAMTAGAM ❤️
 
-PAMTAGAM is free. If you build it, learn from it, teach with it or sell something made with it, please **donate** to keep it going:
+PAMTAGAM is free for home and educational use. If you build it, learn from it or teach with it, please **donate** to keep it going:
 - **GitHub Sponsors:** use the ❤️ **Sponsor** button at the top of this page;
 - **partnerships, workshops or a custom build:** contact Andrei Toma through GitHub ([@homepods](https://github.com/homepods)).
 
@@ -160,6 +163,6 @@ Every donation goes into test prints, safety testing, the game and the first ful
 
 <div align="center">
 
-**PAMTAGAM™** · Designed by Andrei Toma · Bucharest · Open source under AGPL-3.0
+**PAMTAGAM™** · Designed by Andrei Toma · Bucharest · Free for home and educational use
 
 </div>
