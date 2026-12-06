@@ -6,7 +6,7 @@
 
 A modular building system by **Andrei Toma**. Eight mirror-twin pieces lock into pods, rings, towers and whole neighbourhoods, at any scale from a 70 mm toy to a 10 m timber house.
 
-![Licence: personal and educational use](https://img.shields.io/badge/licence-personal%20%26%20educational%20use-blue)
+![Licence: personal, educational and research use](https://img.shields.io/badge/licence-personal%20%C2%B7%20educational%20%C2%B7%20research-blue)
 ![Status](https://img.shields.io/badge/status-prototyping-orange)
 ![Scales](https://img.shields.io/badge/scales-toy%20%C2%B7%20game%20%C2%B7%20home-2E86C1)
 
@@ -128,12 +128,13 @@ The CAD is built and checked in [SolidCraft](https://solidcraft.io). The models 
 
 ## Licence
 
-PAMTAGAM is **free to play, use and study at home and in education**. It is not open source. It is published under the **PAMTAGAM Personal and Educational Use Licence 1.0** ([LICENSE](LICENSE)), which covers the code, the CAD models, the print files and the documentation.
+PAMTAGAM is **source-available and free for personal, educational and research use**. It is not open source. It is published under the **PAMTAGAM Personal, Educational & Research Licence 1.1** ([LICENSE](LICENSE), see also [NOTICE](NOTICE)), which covers the code, the CAD models, the print files, the game and the documentation.
 
-- **At home:** run it, play it, study it and change your own private copy.
-- **In education:** schools, universities, teachers and students may use it free of charge, and may give unchanged official copies to their own students and staff.
-- **Not allowed:** sharing or publishing changed versions, and selling objects made from the designs.
-- **Commercial use needs permission:** selling it, paid training, commercial hosting or building it into a product requires a separate licence. Contact Andrei Toma through GitHub ([@homepods](https://github.com/homepods)).
+- **At home:** run it, play it, study it, 3D-print it for yourself and change your own private copy.
+- **In education and research:** schools, universities, museums and public institutions may use it free of charge, and may give unchanged official copies to their own students and staff.
+- **Contributing:** you may fork this repository on GitHub to prepare a fix or improvement and send it back as a pull request.
+- **Not allowed:** sharing or publishing changed versions or generated model files, and selling objects made from the designs.
+- **Commercial use needs a licence:** manufacturing, kit sales, architectural builds, paid training or commercial products. See [COMMERCIAL.md](COMMERCIAL.md).
 
 The licence text is under legal review and may be replaced by a later version.
 

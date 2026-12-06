@@ -1,6 +1,36 @@
-Required Notice: Copyright 2015-2026 Andrei Toma (https://github.com/hookprobe/PAMTAGAM)
+PAMTAGAM: modular spatial lattice and building system
+Copyright (c) 2015-2026 Andrei Toma. All rights reserved.
 
-PAMTAGAM is licensed under the PAMTAGAM Personal and Educational Use Licence 1.0. See LICENSE.
-Commercial use requires a separate written licence from the copyright holder.
+Required Notice: PAMTAGAM (c) 2015-2026 Andrei Toma. Licensed for noncommercial personal, educational and research use under the PAMTAGAM Personal, Educational & Research Licence 1.1 (https://github.com/hookprobe/PAMTAGAM/blob/main/LICENSE). Commercial manufacturing, distribution or architectural deployment requires a separate written licence.
 
-Third-party software keeps its own licence. The browser prototype loads three.js (MIT License) from a CDN; it is not part of this repository.
+1. LICENCE AND SCOPE
+This repository, including all source code, parametric generators, SolidCraft
+scripts, CAD and 3D-print files, documentation, and game code and assets, is
+governed by the PAMTAGAM Personal, Educational & Research Licence 1.1 in the
+LICENSE file at the root of this repository.
+
+This project is source-available. It is not open source.
+This release and later ones are published under the licence above, not under
+the GNU AGPL-3.0 that an earlier version carried.
+
+2. PATENTS
+The only patent licence granted is the limited, noncommercial one in Section 6
+of the LICENSE. No licence is granted to manufacture, sell, offer for sale,
+import or commercially distribute physical objects, kits, moulds or buildings
+made from these designs.
+
+3. NAMES AND TRADEMARKS
+HOMEPOD is a registered trademark (OSIM no. 155531). PAMTAGAM and Crystallum
+Reticulatum are names used by the licensor for this project. Use of these names
+is governed by Section 10 of the LICENSE.
+
+4. SAFETY AND ENGINEERING
+Models, toys and full-scale structures made from files in this repository are
+experimental designs. They are not certified toys (EN 71 / ASTM F963) and not
+certified building products. Whoever makes or builds them is responsible for
+safety, small-parts and choking-hazard compliance, structural engineering and
+local building permits.
+
+5. THIRD-PARTY SOFTWARE
+Third-party software keeps its own licence. The browser prototype loads
+three.js (MIT License) from a CDN; it is not part of this repository.

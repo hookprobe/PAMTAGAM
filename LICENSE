@@ -1,89 +1,93 @@
-# PAMTAGAM Personal and Educational Use Licence 1.0
+# PAMTAGAM Personal, Educational & Research Licence 1.1
 
 These terms apply now. They are under legal review and may be replaced by a later version.
 
-## Acceptance
+## 1. Acceptance
 
-In order to get any licence under these terms, you must agree to them as both strict obligations and conditions to all your licences.
+In order to receive any licence under these terms, you must agree to them as both strict obligations and conditions to all your licences.
 
-## Copyright Licence
+## 2. Copyright Licence (Software, CAD & Game Assets)
 
-The licensor grants you a copyright licence for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose, other than distributing the software or making changes or new works based on the software. You may only make changes or new works according to [Private Changes Licence](#private-changes-licence), and you may only give copies to others according to [Classroom Copies](#classroom-copies).
+The licensor grants you a worldwide, royalty-free, non-exclusive copyright licence to download, run, view, and use the software for any permitted purpose, other than distributing the software or making changes or new works based on the software. You may only make changes or new works under [Section 3 (Private Changes & Public Forks)](#3-private-changes--public-forks), and you may only give copies to others under [Section 4 (Classroom Copies)](#4-classroom-copies).
 
-## Private Changes Licence
+## 3. Private Changes & Public Forks
 
-The licensor grants you an additional copyright licence to make changes and new works based on the software for any permitted purpose, for your own use only. You may keep and back up your changes. You may not distribute your changes or new works, publish them, or make them available to anyone else, including by offering them to others over a network.
+The licensor grants you an additional copyright licence to make changes, parametric variations, and new works based on the software for any permitted purpose, for your own use only. You may keep and back up your changes.
 
-An educational institution may use its changes inside the institution, with its own students and staff, for teaching.
+* **No General Distribution:** Except as expressly allowed below, you may not distribute your changes, modified CAD/print files, or new works, publish them, or make them available to anyone else, including over a network or on 3D-model sharing platforms.
+* **Repository Contributions:** You may fork the licensor's official repository on the same code-hosting platform solely to develop bug fixes or improvements to the code for submission back to the licensor via pull request, provided you do not distribute standalone releases or physical-fabrication kits from that fork.
+* **Internal Institutional Use:** An educational or public research institution may share and use its changes internally with its own students, researchers, and staff for teaching or noncommercial research.
 
-## Classroom Copies
+## 4. Classroom Copies
 
-The licensor grants an educational institution, and a teacher acting for one, an additional copyright licence to give unchanged copies of official releases of the software to that institution's own students and staff, for teaching. Each copy must come with these terms, or the address where they are published, and with any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.
+The licensor grants an educational institution, and a teacher acting for one, an additional copyright licence to give unchanged copies of official releases of the software to that institution's own students and staff for teaching. Each copy must include these terms (or the URL where they are published) and any plain-text lines beginning with `Required Notice:` provided by the licensor.
 
-## Physical Objects
+## 5. Physical Objects & Fabrication
 
-Where the software includes designs for physical objects, you may make those objects for any permitted purpose. You may not sell them. Objects made from the designs are not certified toys or building products; whoever makes them is responsible for their safety.
+Where the software includes CAD models, parametric generators, or print files for physical objects, the licensor grants you a limited right to fabricate, 3D-print, machine, or assemble those physical objects solely for your own permitted noncommercial purpose.
 
-## Patent Licence
+* **No Commercial Fabrication or Transfer:** You may not sell, rent, lease, barter, or commercially distribute physical objects, kits, moulds, or architectural structures made from the designs, nor manufacture them as a paid service for third parties.
+* **Safety & Structural Engineering Disclaimer:** Objects made from the designs—at any scale, from miniature tabletop models to full-scale timber or composite structures—are experimental designs and are **not** certified toys, consumer products, or approved building systems. Whoever fabricates or builds them is solely responsible for child-safety compliance (including small-parts/choking hazards), material selection, structural engineering, load calculations, and local building-code approvals.
 
-The licensor grants you a patent licence for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software for a permitted purpose as these terms allow.
+## 6. Patent Licence
 
-## Noncommercial Purposes
+Subject to your full compliance with these terms, the licensor grants you a non-exclusive, royalty-free patent licence under any patent claims the licensor can license (or becomes able to license) that would otherwise be infringed by:
+1. using or running the software for a permitted purpose; or
+2. making and using physical objects for your own permitted purpose under [Section 5](#5-physical-objects--fabrication).
 
-Any noncommercial purpose is a permitted purpose.
+This patent licence does **not** grant any right to make, have made, offer to sell, sell, import, or distribute physical objects, kits, or software for any commercial purpose.
 
-## Personal Uses
+## 7. Permitted Noncommercial Purposes
 
-Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, or amateur pursuits, without any anticipated commercial application, is use for a permitted purpose.
+Any noncommercial purpose is a permitted purpose. This includes:
+* **Personal & Maker Use:** Personal study, hobbyist 3D printing, private gameplay, amateur pursuits, and independent experimentation without any anticipated commercial application.
+* **Open Research:** Academic research, mathematical analysis, and geometric testing for the benefit of public knowledge.
+* **Educational & Public Institutions:** Use by any accredited school, university, museum, charitable organisation, public research institute, public safety/health agency, environmental organisation, or government institution, regardless of funding source.
 
-## Educational and Noncommercial Organisations
+## 8. Commercial Use
 
-Use by any educational institution, charitable organisation, public research organisation, public safety or health organisation, environmental protection organisation, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
+These terms do not allow commercial use. Commercial use includes:
+* selling, licensing, or monetising the software, CAD files, game assets, or anything derived from them;
+* manufacturing, selling, or supplying physical PAMTAGAM or HOMEPOD kits, toys, architectural components, or buildings;
+* using the software or designs in paid courses, commercial workshops, paid architectural/design services, or hosted/SaaS platforms; or
+* using the software or geometry to develop a competing modular building, puzzle, or CAD system.
 
-## Commercial Use
+For commercial rights, OEM manufacturing, or architectural licensing, you must obtain a separate written commercial licence from the licensor.
 
-These terms do not allow commercial use. Commercial use includes selling the software or anything based on it, paid training or courses that use it, offering it as a paid or commercial hosted service, building it into a commercial product, and using it to develop a competing product. For commercial use you need a separate written licence from the licensor.
+## 9. Your Own Works vs. Generated Outputs
 
-## Your Own Works
+These terms do not restrict independent works you create that do not incorporate or encode the software's code, meshes, or parametric geometry—such as photographs or videos of models you built, gameplay footage, academic papers, or lesson plans written by you. However, 3D meshes (`.stl`, `.step`, `.obj`), toolpaths, or assemblies generated by running the software remain subject to these terms.
 
-These terms do not restrict works you create using the software that do not include any part of the software, such as pictures of what you built, lesson plans, or your own writing about it.
+## 10. Names, Marks & Attribution
 
-## Names and Marks
+These terms do not grant you any right to use the names **PAMTAGAM**, **HOMEPOD**, **Crystallum Reticulatum**, or the licensor's trademarks or logos as a brand or in a way that implies endorsement. If you publish photos, videos, or academic papers featuring physical builds or simulations made with the software, you must credit the licensor and reference the official PAMTAGAM repository.
 
-These terms do not give you any right to use the names PAMTAGAM or HOMEPOD, or the licensor's logos, as a brand or in a way that suggests the licensor endorses you.
+## 11. Rights You Have by Law
 
-## Rights You Have by Law
+You may have rights under applicable law that cannot be limited by a licence, such as fair use/fair dealing, making a backup copy, studying how a program works, or interoperability. These terms do not limit those statutory rights.
 
-You may have rights for the software under the law that cannot be limited by a licence, such as fair use, making a backup copy, studying how a program works, or making it work together with other programs. These terms do not limit them.
-
-## No Other Rights
+## 12. No Other Rights
 
 These terms do not allow you to sublicense or transfer any of your licences to anyone else, or prevent the licensor from granting licences to anyone else. These terms do not imply any other licences.
 
-## Patent Defence
+## 13. Patent Defence
 
-If you make any written claim that the software infringes or contributes to infringement of any patent, your patent licence for the software granted under these terms ends immediately. If your company makes such a claim, your patent licence ends immediately for work on behalf of your company.
+If you make any written claim that the software or its physical embodiments infringe or contribute to infringement of any patent, your patent licence granted under these terms ends immediately. If your company makes such a claim, your patent licence ends immediately for all work on behalf of your company.
 
-## Violations
+## 14. Violations & Cure Period
 
-The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licences, your licences can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice. Otherwise, all your licences end immediately.
+The first time you are notified in writing that you have violated any of these terms, your licences can nonetheless continue if you come into full compliance and take practical steps to correct past violations within **32 days** of receiving notice. Otherwise, all your licences terminate immediately.
 
-## No Liability
+## 15. No Liability
 
-***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+***As far as the law allows, the software and designs come "as is", without any warranty or condition of any kind (including merchantability, fitness for a particular purpose, structural integrity, or non-infringement), and the licensor will not be liable to you for any damages arising out of these terms or the use, fabrication, or nature of the software or physical objects, under any kind of legal claim.***
 
-## Definitions
+## 16. Definitions
 
-The **licensor** is the individual or entity offering these terms, and the **software** is everything the licensor makes available under these terms, including program code, design and model files, print files and documentation.
-
-**You** refers to the individual or entity agreeing to these terms.
-
-**Your company** is any legal entity, sole proprietorship, or other kind of organisation that you work for, plus all organisations that have control over, are under the control of, or are under common control with that organisation. **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise. Control can be direct or indirect.
-
-**Your licences** are all the licences granted to you for the software under these terms.
-
-**Use** means anything you do with the software requiring one of your licences.
-
-**Distribute** means giving, publishing or otherwise making a copy of the software, or of any part of it, available to anyone else.
-
-An **official release** is a version of the software published by the licensor.
+* **Licensor:** Andrei Toma (or the designated entity offering these terms).
+* **Software:** Everything the licensor makes available under these terms, including source code, parametric generators, SolidCraft scripts, CAD/3D-print files, game code and assets, and documentation.
+* **You:** The individual or entity agreeing to these terms.
+* **Your company:** Any legal entity, sole proprietorship, or organisation that you work for, plus all organisations that control, are controlled by, or are under common control with that organisation (where **control** means ownership of substantially all assets or power to direct management and policies).
+* **Use:** Anything you do with the software or designs requiring one of your licences.
+* **Distribute:** Giving, publishing, uploading, or otherwise making a copy of the software, generated geometry, or any part of it available to anyone else.
+* **Official release:** A version of the software published by the licensor.
