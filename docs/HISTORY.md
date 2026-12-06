@@ -71,4 +71,4 @@ Andrei reopened the project with AI-assisted engineering and parametric CAD (Sol
 7. EuroInvent 2016 catalogue, Iași, 21 May 2016: "CRYSTALLUM RETICULATUM (CR)". http://www.euroinvent.org/cat/e2016.pdf
 8. OSIM trademark register: HOMEPOD, no. 155531, classes 37 and 42. https://api.osim.ro:8443/tm-registry/detail/trademark.htm?idappli=Y14476
 
-© 2015–2026 Andrei Toma. All rights reserved.
+© 2015–2026 Andrei Toma. Licensed under the GNU AGPL-3.0-or-later, like the rest of PAMTAGAM.

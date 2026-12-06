@@ -6,7 +6,7 @@
 
 A modular building system by **Andrei Toma**. Eight mirror-twin pieces lock into pods, rings, towers and whole neighbourhoods, at any scale from a 70 mm toy to a 10 m timber house.
 
-![Commercial licence](https://img.shields.io/badge/licence-commercial-8B0000)
+![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)
 ![Status](https://img.shields.io/badge/status-prototyping-orange)
 ![Scales](https://img.shields.io/badge/scales-toy%20%C2%B7%20game%20%C2%B7%20home-2E86C1)
 
@@ -106,15 +106,25 @@ The CAD is built and checked in [SolidCraft](https://solidcraft.io). The models 
 - [ ] Browser game vertical slice
 - [ ] Full-scale module connectors and a structural check
 
-## Licence
+## Open source
 
-PAMTAGAM is **proprietary, commercial software and design**. © 2015–2026 Andrei Toma, all rights reserved.
+PAMTAGAM is **free and open source** under the **GNU Affero General Public License v3.0 or later** ([LICENSE](LICENSE)). That covers the code, the CAD models, the print files and the documentation.
 
-You may look, but you may not copy, modify, manufacture, 3D-print for others or use any part of this work commercially without a written licence. See [LICENSE](LICENSE).
+You may use, study, change and share it, including commercially. In return:
+- **Credit:** credit "PAMTAGAM by Andrei Toma".
+- **Share alike:** if you share a changed version, or offer it to people over a network (an app, a website, a game server), you must publish your changes under the same licence.
 
-**Licensing, manufacturing and partnership enquiries** are welcome: contact Andrei Toma through GitHub ([@homepods](https://github.com/homepods)).
+**Trademarks:** the AGPL covers the files, not the names. "PAMTAGAM" and the logo, and the registered HOMEPOD trademark (OSIM no. 155531), are not licensed for use as a brand. You can build the designs; please don't sell them under these names without asking.
 
-Physical products made from these files are not certified toys or building products. They must be independently tested before use or sale.
+**Safety:** physical products made from these files are not certified toys or building products. Anyone who makes them is responsible for testing them before use or sale (for example EN71 / ASTM F963 for toys).
+
+## Support PAMTAGAM ❤️
+
+PAMTAGAM is free. If you build it, learn from it, teach with it or sell something made with it, please **donate** to keep it going:
+- **GitHub Sponsors:** use the ❤️ **Sponsor** button at the top of this page;
+- **partnerships, workshops or a custom build:** contact Andrei Toma through GitHub ([@homepods](https://github.com/homepods)).
+
+Every donation goes into test prints, safety testing, the game and the first full-scale module.
 
 ## References
 
@@ -129,6 +139,6 @@ Physical products made from these files are not certified toys or building produ
 
 <div align="center">
 
-**PAMTAGAM™** · Designed by Andrei Toma · Bucharest
+**PAMTAGAM™** · Designed by Andrei Toma · Bucharest · Open source under AGPL-3.0
 
 </div>
