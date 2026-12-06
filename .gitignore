@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+solidcraft/kit/scripts/k*.json
+solidcraft/kit/scripts/o*.json
+solidcraft/kit/scripts/e.txt
+solidcraft/kit/scripts/kit_halfA.sc
+solidcraft/kit/scripts/fit_out.json
+alternative-research/*.pkl
+
+# SolidCraft lock files
+.~*
+# over GitHub 100 MB file limit; rebuild with kit-rounded/scripts/build.sh
+alternative-research/pamtagam-l14h/kit-rounded/print/PAMTAGAM-L14H-kitA-stl-1to30.zip

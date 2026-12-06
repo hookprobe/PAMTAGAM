@@ -1,0 +1,11 @@
+{
+ "solidcraft_interference": {
+  "checked": 672,
+  "pairs_intersected": 9684,
+  "interferences": 0,
+  "unchecked": 24
+ },
+ "unchecked_pairs_manifold_shared_volume_m3": 0.0,
+ "pieces": 672,
+ "total_volume_m3": 31522.6149
+}

@@ -1,0 +1,883 @@
+{
+"commands": [
+{
+"command": "parameters.add",
+"params": {
+"name": "L",
+"expression": "10851.2 mm"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "b",
+"expression": "7739.5 mm"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "a",
+"expression": "b*tan(30 deg)"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "t5",
+"expression": "atan(1/sqrt(2))"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "k",
+"expression": "a*tan(t5)/L"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "S",
+"expression": "sqrt(1 + 38*k^2 + 32*k^3 + 9*k^4)"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "dn",
+"expression": "k^2 + 4*k - 1"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "h",
+"expression": "b*(S - 1 - 3*k^2)/(8*k)"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "p",
+"expression": "-(3 + 9*k + 17*k^2 + 3*k^3 - (3 + k)*S)/(4*k*dn)*(b/L)"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "q",
+"expression": "b*(1 + k + 19*k^2 + 3*k^3 - (1 + k)*S)/(4*k*dn)"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "r",
+"expression": "(k^2 - 4*k - 1 + S)/(2*dn)*(b/a)"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "s",
+"expression": "-q/L"
+}
+},
+{
+"command": "parameters.add",
+"params": {
+"name": "w",
+"expression": "b*(k^2 + 12*k - 1 - S)/(2*dn)"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+0,
+0,
+0
+],
+"length": "a",
+"width": "L",
+"height": "b",
+"body_name": "Block",
+"name": "Block"
+}
+},
+{
+"command": "construct.plane.three_points",
+"params": {
+"a": {
+"vertex": [
+0,
+0,
+7739.5
+]
+},
+"b": {
+"vertex": [
+4468.4,
+0,
+0
+]
+},
+"c": {
+"vertex": [
+0,
+10851.2,
+7739.5
+]
+},
+"name": "P2"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"name": "SkP5"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+0,
+3845.78142600468
+],
+"id": "A"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "horizontal",
+"value": "0 mm"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "vertical",
+"value": "L/2 - a/2*tan(t5)"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+4468.4,
+7005.418573995321
+],
+"id": "B"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "horizontal",
+"value": "a"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "vertical",
+"value": "L/2 + a/2*tan(t5)"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+"A",
+"B"
+],
+"ids": [
+"ax"
+]
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "construct.plane.at_angle",
+"params": {
+"axis": {
+"sketch": "SkP5",
+"curve": "ax"
+},
+"angle": 0,
+"name": "P5"
+}
+},
+{
+"command": "construct.plane.offset",
+"params": {
+"base": "XY",
+"offset": "h",
+"name": "P6"
+}
+},
+{
+"command": "construct.plane.offset",
+"params": {
+"base": "XY",
+"offset": "b - h",
+"name": "P6s"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "YZ",
+"name": "SkP4"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+0,
+1783.94
+],
+"id": "A"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "horizontal",
+"value": "0 mm"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "vertical",
+"value": "q"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+10851.2,
+9225.041888000002
+],
+"id": "B"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "horizontal",
+"value": "L"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "vertical",
+"value": "p*L + q"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+"A",
+"B"
+],
+"ids": [
+"ax"
+]
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "construct.plane.at_angle",
+"params": {
+"axis": {
+"sketch": "SkP4",
+"curve": "ax"
+},
+"angle": 0,
+"name": "P4"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "YZ",
+"name": "SkP4s"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+0,
+-1485.5418880000016
+],
+"id": "A"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "horizontal",
+"value": "0 mm"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "vertical",
+"value": "q + p*L - b"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+10851.2,
+5955.5599999999995
+],
+"id": "B"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "horizontal",
+"value": "L"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "vertical",
+"value": "b - q"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+"A",
+"B"
+],
+"ids": [
+"ax"
+]
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "construct.plane.at_angle",
+"params": {
+"axis": {
+"sketch": "SkP4s",
+"curve": "ax"
+},
+"angle": 0,
+"name": "P4s"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XZ",
+"name": "SkP7a"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+0,
+-5053.38
+],
+"id": "A"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "horizontal",
+"value": "0 mm"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "vertical",
+"value": "w"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+4468.4,
+-7739.513976
+],
+"id": "B"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "horizontal",
+"value": "a"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "vertical",
+"value": "r*a + w"
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "YZ",
+"name": "SkP7b"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+10851.2,
+3269.44272
+],
+"id": "C"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"C"
+],
+"type": "horizontal",
+"value": "L"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"C"
+],
+"type": "vertical",
+"value": "s*L + w"
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "construct.plane.three_points",
+"params": {
+"a": {
+"sketch": "SkP7a",
+"point": "A"
+},
+"b": {
+"sketch": "SkP7a",
+"point": "B"
+},
+"c": {
+"sketch": "SkP7b",
+"point": "C"
+},
+"name": "P7"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XZ",
+"name": "SkP7sa"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+4468.4,
+-4470.05728
+],
+"id": "A"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "horizontal",
+"value": "a"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"A"
+],
+"type": "vertical",
+"value": "b - s*L - w"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+0,
+-1783.9233040000008
+],
+"id": "B"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "horizontal",
+"value": "0 mm"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"B"
+],
+"type": "vertical",
+"value": "b - r*a - s*L - w"
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "YZ",
+"name": "SkP7sb",
+"offset": "a"
+}
+},
+{
+"command": "sketch.point",
+"params": {
+"point": [
+10851.2,
+2686.12
+],
+"id": "C"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"C"
+],
+"type": "horizontal",
+"value": "L"
+}
+},
+{
+"command": "sketch.dimension",
+"params": {
+"entities": [
+"origin",
+"C"
+],
+"type": "vertical",
+"value": "b - w"
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "construct.plane.three_points",
+"params": {
+"a": {
+"sketch": "SkP7sa",
+"point": "A"
+},
+"b": {
+"sketch": "SkP7sa",
+"point": "B"
+},
+"c": {
+"sketch": "SkP7sb",
+"point": "C"
+},
+"name": "P7s"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "Block",
+"plane": "P2",
+"body_name": "HB",
+"name": "Split P2"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "Block",
+"plane": "P5",
+"body_name": "Q2",
+"name": "Split P5 A"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "HB",
+"plane": "P5",
+"body_name": "Q4",
+"name": "Split P5 B"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "Block",
+"plane": "P6",
+"body_name": "T1",
+"name": "Split P6"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "Q2",
+"plane": "P7",
+"body_name": "T2",
+"name": "Split P7"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "HB",
+"plane": "P7s",
+"body_name": "T3",
+"name": "Split P7s"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "Q4",
+"plane": "P6s",
+"body_name": "T4",
+"name": "Split P6s"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "Block",
+"plane": "P4",
+"body_name": "T5",
+"name": "Split P4"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "T4",
+"plane": "P4s",
+"body_name": "T6",
+"name": "Split P4s"
+}
+},
+{
+"command": "solid.combine",
+"params": {
+"target": "Block",
+"tools": [
+"T1"
+],
+"operation": "join",
+"name": "Join FLO"
+}
+},
+{
+"command": "solid.combine",
+"params": {
+"target": "T6",
+"tools": [
+"Q4"
+],
+"operation": "join",
+"name": "Join LEX"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"body": "T5",
+"name": "ESA"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"body": "Block",
+"name": "FLO"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"body": "Q2",
+"name": "OMO"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"body": "T2",
+"name": "WEI"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"body": "T4",
+"name": "SAM"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"body": "T6",
+"name": "LEX"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"body": "T3",
+"name": "CHI"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"body": "HB",
+"name": "OSO"
+}
+},
+{
+"command": "inspect.measure",
+"params": {}
+}
+]
+}

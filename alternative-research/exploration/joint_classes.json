@@ -1,0 +1,204 @@
+{
+ "rot": {
+  "(np.float64(60.0), np.float64(90.0), np.float64(90.0))": [
+   "ESA J01",
+   "FLO J04",
+   "OMO J01"
+  ],
+  "(np.float64(54.74), np.float64(125.26), np.float64(109.47))": [
+   "ESA J02"
+  ],
+  "(np.float64(90.0), np.float64(90.0), np.float64(90.0))": [
+   "ESA J03",
+   "ESA J04",
+   "FLO J01",
+   "OMO J03"
+  ],
+  "(np.float64(54.74), np.float64(90.0), np.float64(90.0))": [
+   "ESA J05"
+  ],
+  "(np.float64(49.39), np.float64(124.44), np.float64(111.6))": [
+   "ESA J06"
+  ],
+  "(np.float64(90.0), np.float64(90.0), np.float64(145.56))": [
+   "ESA J07",
+   "FLO J05"
+  ],
+  "(np.float64(90.0), np.float64(90.0), np.float64(120.0))": [
+   "ESA J08"
+  ],
+  "(np.float64(103.67), np.float64(108.9), np.float64(112.53))": [
+   "ESA J09"
+  ],
+  "(np.float64(90.0), np.float64(108.08), np.float64(141.63))": [
+   "ESA J10",
+   "FLO J08"
+  ],
+  "(np.float64(30.0), np.float64(90.0), np.float64(90.0))": [
+   "FLO J02",
+   "WEI J01"
+  ],
+  "(np.float64(35.26), np.float64(70.53), np.float64(90.0))": [
+   "FLO J03"
+  ],
+  "(np.float64(49.39), np.float64(68.4), np.float64(55.56))": [
+   "FLO J06"
+  ],
+  "(np.float64(71.1), np.float64(76.33), np.float64(112.53))": [
+   "FLO J07"
+  ],
+  "(np.float64(54.74), np.float64(54.74), np.float64(70.53))": [
+   "OMO J02"
+  ],
+  "(np.float64(80.66), np.float64(121.01), np.float64(94.79))": [
+   "OMO J04"
+  ],
+  "(np.float64(90.0), np.float64(90.0), np.float64(125.26))": [
+   "OMO J05"
+  ],
+  "(np.float64(99.34), np.float64(118.03), np.float64(111.6))": [
+   "OMO J06"
+  ],
+  "(np.float64(81.98), np.float64(89.86), np.float64(88.99))": [
+   "OMO J07"
+  ],
+  "(np.float64(57.31), np.float64(117.49), np.float64(103.67))": [
+   "OMO J08"
+  ],
+  "(np.float64(58.99), np.float64(99.34), np.float64(94.79))": [
+   "WEI J02"
+  ],
+  "(np.float64(35.26), np.float64(90.0), np.float64(109.47))": [
+   "WEI J03"
+  ],
+  "(np.float64(68.4), np.float64(118.03), np.float64(80.66))": [
+   "WEI J04"
+  ],
+  "(np.float64(89.86), np.float64(98.02), np.float64(91.01))": [
+   "WEI J05"
+  ],
+  "(np.float64(57.31), np.float64(76.33), np.float64(62.51))": [
+   "WEI J06"
+  ]
+ },
+ "refl": {
+  "(np.float64(60.0), np.float64(90.0), np.float64(90.0))": [
+   "ESA J01",
+   "FLO J04",
+   "OMO J01"
+  ],
+  "(np.float64(54.74), np.float64(109.47), np.float64(125.26))": [
+   "ESA J02"
+  ],
+  "(np.float64(90.0), np.float64(90.0), np.float64(90.0))": [
+   "ESA J03",
+   "ESA J04",
+   "FLO J01",
+   "OMO J03"
+  ],
+  "(np.float64(54.74), np.float64(90.0), np.float64(90.0))": [
+   "ESA J05"
+  ],
+  "(np.float64(49.39), np.float64(111.6), np.float64(124.44))": [
+   "ESA J06"
+  ],
+  "(np.float64(90.0), np.float64(90.0), np.float64(145.56))": [
+   "ESA J07",
+   "FLO J05"
+  ],
+  "(np.float64(90.0), np.float64(90.0), np.float64(120.0))": [
+   "ESA J08"
+  ],
+  "(np.float64(103.67), np.float64(108.9), np.float64(112.53))": [
+   "ESA J09"
+  ],
+  "(np.float64(90.0), np.float64(108.08), np.float64(141.63))": [
+   "ESA J10",
+   "FLO J08"
+  ],
+  "(np.float64(30.0), np.float64(90.0), np.float64(90.0))": [
+   "FLO J02",
+   "WEI J01"
+  ],
+  "(np.float64(35.26), np.float64(70.53), np.float64(90.0))": [
+   "FLO J03"
+  ],
+  "(np.float64(49.39), np.float64(55.56), np.float64(68.4))": [
+   "FLO J06"
+  ],
+  "(np.float64(71.1), np.float64(76.33), np.float64(112.53))": [
+   "FLO J07"
+  ],
+  "(np.float64(54.74), np.float64(54.74), np.float64(70.53))": [
+   "OMO J02"
+  ],
+  "(np.float64(80.66), np.float64(94.79), np.float64(121.01))": [
+   "OMO J04"
+  ],
+  "(np.float64(90.0), np.float64(90.0), np.float64(125.26))": [
+   "OMO J05"
+  ],
+  "(np.float64(99.34), np.float64(111.6), np.float64(118.03))": [
+   "OMO J06"
+  ],
+  "(np.float64(81.98), np.float64(88.99), np.float64(89.86))": [
+   "OMO J07"
+  ],
+  "(np.float64(57.31), np.float64(103.67), np.float64(117.49))": [
+   "OMO J08"
+  ],
+  "(np.float64(58.99), np.float64(94.79), np.float64(99.34))": [
+   "WEI J02"
+  ],
+  "(np.float64(35.26), np.float64(90.0), np.float64(109.47))": [
+   "WEI J03"
+  ],
+  "(np.float64(68.4), np.float64(80.66), np.float64(118.03))": [
+   "WEI J04"
+  ],
+  "(np.float64(89.86), np.float64(91.01), np.float64(98.02))": [
+   "WEI J05"
+  ],
+  "(np.float64(57.31), np.float64(62.51), np.float64(76.33))": [
+   "WEI J06"
+  ]
+ },
+ "face_angles": [
+  30.0,
+  35.26,
+  49.39,
+  54.74,
+  55.56,
+  57.31,
+  58.99,
+  60.0,
+  62.51,
+  68.4,
+  70.53,
+  71.1,
+  76.33,
+  80.66,
+  81.98,
+  88.99,
+  89.86,
+  90.0,
+  91.01,
+  94.79,
+  98.02,
+  99.34,
+  103.67,
+  108.08,
+  108.9,
+  109.47,
+  111.6,
+  112.53,
+  117.49,
+  118.03,
+  120.0,
+  121.01,
+  124.44,
+  125.26,
+  141.63,
+  145.56
+ ]
+}

@@ -1,0 +1,29 @@
+import sys, itertools, numpy as np
+from l14h_generator import build
+def corner_edges(V, F):
+    out = []
+    for i in range(len(V)):
+        nb = set()
+        for f in F:
+            v = f['v']
+            if i in v: k = v.index(i); nb |= {v[k-1], v[(k+1) % len(v)]}
+        out.append(np.array([(V[j]-V[i])/np.linalg.norm(V[j]-V[i]) for j in sorted(nb)]))
+    return out
+def key(E):
+    n = len(E); best = None
+    for p in itertools.permutations(range(n)):
+        Ep = E[list(p)]
+        if n == 3 and np.linalg.det(Ep) < 0: continue
+        k = (n,) + tuple(np.round((Ep @ Ep.T)[np.triu_indices(n, 1)], 5)); best = k if best is None or k < best else best
+    return best
+def types(M):
+    ks = {}; n = 0
+    for nm in ('ESA', 'FLO', 'OMO', 'WEI'):
+        s = M['rect'][nm][0]
+        for i, E in enumerate(corner_edges(s['V'], s['F'])):
+            for m, tag in ((1, nm), (-1, M['TWIN'][nm])):
+                ks.setdefault(key(E * [m, 1, 1]), []).append(f'{tag}@{i+1}'); n += 1
+    return ks, n
+if __name__ == '__main__':
+    M = build(); ks, n = types(M); print('L14H: joint types', len(ks), 'corners', n)
+

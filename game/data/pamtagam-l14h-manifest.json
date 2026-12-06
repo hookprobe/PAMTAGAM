@@ -1,0 +1,2545 @@
+{
+ "meta": {
+  "name": "PAMTAGAM L14H geometry manifest",
+  "version": "0.1",
+  "units": "m (1:1)",
+  "frame": "generator frame: x depth a, y vertical L, z width b; triangular pod (twins mirrored across x = a)",
+  "source": "l14h_generator.build() + l14h_joints.types()",
+  "params": {
+   "a": 4.468402,
+   "L": 10.8512,
+   "b": 7.7395,
+   "theta5": 35.26439,
+   "zc": 4.6437,
+   "tip": null
+  },
+  "allowedOrientations": "60-degree steps about y, plus mirror (twin)"
+ },
+ "jointTypes": [
+  {
+   "id": "J01",
+   "stickAnglesDeg": [
+    90.0,
+    90.0,
+    90.0
+   ],
+   "cornersPerPod": 12
+  },
+  {
+   "id": "J02",
+   "stickAnglesDeg": [
+    60.0,
+    90.0,
+    90.0
+   ],
+   "cornersPerPod": 8
+  },
+  {
+   "id": "J03",
+   "stickAnglesDeg": [
+    54.7,
+    90.0,
+    90.0
+   ],
+   "cornersPerPod": 6
+  },
+  {
+   "id": "J04",
+   "stickAnglesDeg": [
+    90.0,
+    90.0,
+    125.3
+   ],
+   "cornersPerPod": 6
+  },
+  {
+   "id": "J05",
+   "stickAnglesDeg": [
+    90.0,
+    90.0,
+    120.0
+   ],
+   "cornersPerPod": 4
+  },
+  {
+   "id": "J06",
+   "stickAnglesDeg": [
+    30.0,
+    90.0,
+    90.0
+   ],
+   "cornersPerPod": 4
+  },
+  {
+   "id": "J07",
+   "stickAnglesDeg": [
+    54.7,
+    54.7,
+    70.5
+   ],
+   "cornersPerPod": 4
+  },
+  {
+   "id": "J08",
+   "stickAnglesDeg": [
+    54.7,
+    109.5,
+    125.3
+   ],
+   "cornersPerPod": 3,
+   "mirrorOf": "J09"
+  },
+  {
+   "id": "J09",
+   "stickAnglesDeg": [
+    54.7,
+    109.5,
+    125.3
+   ],
+   "cornersPerPod": 3,
+   "mirrorOf": "J08"
+  },
+  {
+   "id": "J10",
+   "stickAnglesDeg": [
+    70.5,
+    125.3,
+    125.3
+   ],
+   "cornersPerPod": 2
+  },
+  {
+   "id": "J11",
+   "stickAnglesDeg": [
+    35.3,
+    70.5,
+    90.0
+   ],
+   "cornersPerPod": 1,
+   "mirrorOf": "J12"
+  },
+  {
+   "id": "J12",
+   "stickAnglesDeg": [
+    35.3,
+    70.5,
+    90.0
+   ],
+   "cornersPerPod": 1,
+   "mirrorOf": "J11"
+  },
+  {
+   "id": "J13",
+   "stickAnglesDeg": [
+    35.3,
+    90.0,
+    109.5
+   ],
+   "cornersPerPod": 1,
+   "mirrorOf": "J14"
+  },
+  {
+   "id": "J14",
+   "stickAnglesDeg": [
+    35.3,
+    90.0,
+    109.5
+   ],
+   "cornersPerPod": 1,
+   "mirrorOf": "J13"
+  }
+ ],
+ "pieceTypes": [
+  {
+   "id": "ESA",
+   "twinOf": "SAM",
+   "half": "A",
+   "volume": 63.2483,
+   "mesh": "solidcraft/pieces/ESA.stl",
+   "vertices": [
+    [
+     -0.0,
+     -0.0,
+     7.7395
+    ],
+    [
+     -0.0,
+     3.845781,
+     7.7395
+    ],
+    [
+     4.468402,
+     -0.0,
+     7.7395
+    ],
+    [
+     4.468402,
+     -0.0,
+     4.6437
+    ],
+    [
+     4.468402,
+     7.005419,
+     7.7395
+    ],
+    [
+     4.468402,
+     7.005419,
+     4.6437
+    ],
+    [
+     1.787361,
+     -0.0,
+     4.6437
+    ],
+    [
+     1.787361,
+     5.109636,
+     4.6437
+    ]
+   ],
+   "faces": [
+    {
+     "slot": "F01",
+     "plane": "xa",
+     "vertices": [
+      5,
+      4,
+      2,
+      3
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "offset": 4.468402
+    },
+    {
+     "slot": "F02",
+     "plane": "y0",
+     "vertices": [
+      2,
+      0,
+      6,
+      3
+     ],
+     "normal": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "offset": 0.0
+    },
+    {
+     "slot": "F03",
+     "plane": "zb",
+     "vertices": [
+      4,
+      1,
+      0,
+      2
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset": 7.7395
+    },
+    {
+     "slot": "F04",
+     "plane": "P2",
+     "vertices": [
+      6,
+      0,
+      1,
+      7
+     ],
+     "normal": [
+      -0.866025,
+      0.0,
+      -0.5
+     ],
+     "offset": -3.86975
+    },
+    {
+     "slot": "F05",
+     "plane": "P5",
+     "vertices": [
+      5,
+      7,
+      1,
+      4
+     ],
+     "normal": [
+      -0.57735,
+      0.816497,
+      -0.0
+     ],
+     "offset": 3.140067
+    },
+    {
+     "slot": "F06",
+     "plane": "Q",
+     "vertices": [
+      5,
+      3,
+      6,
+      7
+     ],
+     "normal": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "offset": -4.6437
+    }
+   ],
+   "edges": [
+    {
+     "slot": "S01-02",
+     "a": 0,
+     "b": 1,
+     "length": 3.845781,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S01-03",
+     "a": 0,
+     "b": 2,
+     "length": 4.468402,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S01-07",
+     "a": 0,
+     "b": 6,
+     "length": 3.574722,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S02-05",
+     "a": 1,
+     "b": 4,
+     "length": 5.472653,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F03",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S02-08",
+     "a": 1,
+     "b": 7,
+     "length": 3.791565,
+     "dihedralDeg": 120.0,
+     "faces": [
+      "F04",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S03-04",
+     "a": 2,
+     "b": 3,
+     "length": 3.0958,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F02"
+     ]
+    },
+    {
+     "slot": "S03-05",
+     "a": 2,
+     "b": 4,
+     "length": 7.005419,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S04-06",
+     "a": 3,
+     "b": 5,
+     "length": 7.005419,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S04-07",
+     "a": 3,
+     "b": 6,
+     "length": 2.681041,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S05-06",
+     "a": 4,
+     "b": 5,
+     "length": 3.0958,
+     "dihedralDeg": 54.7,
+     "faces": [
+      "F01",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S06-08",
+     "a": 5,
+     "b": 7,
+     "length": 3.283592,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F05",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S07-08",
+     "a": 6,
+     "b": 7,
+     "length": 5.109636,
+     "dihedralDeg": 120.0,
+     "faces": [
+      "F04",
+      "F06"
+     ]
+    }
+   ],
+   "corners": [
+    {
+     "slot": "J01",
+     "vertex": 0,
+     "jointType": "J02"
+    },
+    {
+     "slot": "J02",
+     "vertex": 1,
+     "jointType": "J08"
+    },
+    {
+     "slot": "J03",
+     "vertex": 2,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J04",
+     "vertex": 3,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J05",
+     "vertex": 4,
+     "jointType": "J03"
+    },
+    {
+     "slot": "J06",
+     "vertex": 5,
+     "jointType": "J03"
+    },
+    {
+     "slot": "J07",
+     "vertex": 6,
+     "jointType": "J05"
+    },
+    {
+     "slot": "J08",
+     "vertex": 7,
+     "jointType": "J10"
+    }
+   ]
+  },
+  {
+   "id": "FLO",
+   "twinOf": "LEX",
+   "half": "A",
+   "volume": 39.6748,
+   "mesh": "solidcraft/pieces/FLO.stl",
+   "vertices": [
+    [
+     4.468402,
+     -0.0,
+     -0.0
+    ],
+    [
+     4.468402,
+     -0.0,
+     4.6437
+    ],
+    [
+     4.468402,
+     7.005419,
+     -0.0
+    ],
+    [
+     4.468402,
+     7.005419,
+     4.6437
+    ],
+    [
+     1.787361,
+     -0.0,
+     4.6437
+    ],
+    [
+     1.787361,
+     5.109636,
+     4.6437
+    ]
+   ],
+   "faces": [
+    {
+     "slot": "F01",
+     "plane": "xa",
+     "vertices": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "offset": 4.468402
+    },
+    {
+     "slot": "F02",
+     "plane": "y0",
+     "vertices": [
+      4,
+      0,
+      1
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "offset": 0.0
+    },
+    {
+     "slot": "F03",
+     "plane": "P2",
+     "vertices": [
+      2,
+      0,
+      4,
+      5
+     ],
+     "normal": [
+      -0.866025,
+      -0.0,
+      -0.5
+     ],
+     "offset": -3.86975
+    },
+    {
+     "slot": "F04",
+     "plane": "P5",
+     "vertices": [
+      3,
+      2,
+      5
+     ],
+     "normal": [
+      -0.57735,
+      0.816497,
+      0.0
+     ],
+     "offset": 3.140067
+    },
+    {
+     "slot": "F05",
+     "plane": "Q",
+     "vertices": [
+      5,
+      4,
+      1,
+      3
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset": 4.6437
+    }
+   ],
+   "edges": [
+    {
+     "slot": "S01-02",
+     "a": 0,
+     "b": 1,
+     "length": 4.6437,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F02"
+     ]
+    },
+    {
+     "slot": "S01-03",
+     "a": 0,
+     "b": 2,
+     "length": 7.005419,
+     "dihedralDeg": 30.0,
+     "faces": [
+      "F01",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S01-05",
+     "a": 0,
+     "b": 4,
+     "length": 5.362083,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S02-04",
+     "a": 1,
+     "b": 3,
+     "length": 7.005419,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S02-05",
+     "a": 1,
+     "b": 4,
+     "length": 2.681041,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S03-04",
+     "a": 2,
+     "b": 3,
+     "length": 4.6437,
+     "dihedralDeg": 54.7,
+     "faces": [
+      "F01",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S03-06",
+     "a": 2,
+     "b": 5,
+     "length": 5.687348,
+     "dihedralDeg": 120.0,
+     "faces": [
+      "F03",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S04-06",
+     "a": 3,
+     "b": 5,
+     "length": 3.283592,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F04",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S05-06",
+     "a": 4,
+     "b": 5,
+     "length": 5.109636,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F05"
+     ]
+    }
+   ],
+   "corners": [
+    {
+     "slot": "J01",
+     "vertex": 0,
+     "jointType": "J06"
+    },
+    {
+     "slot": "J02",
+     "vertex": 1,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J03",
+     "vertex": 2,
+     "jointType": "J11"
+    },
+    {
+     "slot": "J04",
+     "vertex": 3,
+     "jointType": "J03"
+    },
+    {
+     "slot": "J05",
+     "vertex": 4,
+     "jointType": "J02"
+    },
+    {
+     "slot": "J06",
+     "vertex": 5,
+     "jointType": "J08"
+    }
+   ]
+  },
+  {
+   "id": "OMO",
+   "twinOf": "OSO",
+   "half": "A",
+   "volume": 56.8378,
+   "mesh": "solidcraft/pieces/OMO.stl",
+   "vertices": [
+    [
+     -0.0,
+     10.8512,
+     7.7395
+    ],
+    [
+     -0.0,
+     3.845781,
+     7.7395
+    ],
+    [
+     4.468402,
+     10.8512,
+     7.7395
+    ],
+    [
+     4.468402,
+     10.8512,
+     4.6437
+    ],
+    [
+     4.468402,
+     7.005419,
+     7.7395
+    ],
+    [
+     4.468402,
+     7.005419,
+     4.6437
+    ],
+    [
+     1.787361,
+     10.8512,
+     4.6437
+    ],
+    [
+     1.787361,
+     5.109636,
+     4.6437
+    ]
+   ],
+   "faces": [
+    {
+     "slot": "F01",
+     "plane": "xa",
+     "vertices": [
+      3,
+      2,
+      4,
+      5
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "offset": 4.468402
+    },
+    {
+     "slot": "F02",
+     "plane": "yL",
+     "vertices": [
+      3,
+      6,
+      0,
+      2
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "offset": 10.8512
+    },
+    {
+     "slot": "F03",
+     "plane": "zb",
+     "vertices": [
+      4,
+      2,
+      0,
+      1
+     ],
+     "normal": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "offset": 7.7395
+    },
+    {
+     "slot": "F04",
+     "plane": "P2",
+     "vertices": [
+      1,
+      0,
+      6,
+      7
+     ],
+     "normal": [
+      -0.866025,
+      0.0,
+      -0.5
+     ],
+     "offset": -3.86975
+    },
+    {
+     "slot": "F05",
+     "plane": "P5",
+     "vertices": [
+      4,
+      1,
+      7,
+      5
+     ],
+     "normal": [
+      0.57735,
+      -0.816497,
+      0.0
+     ],
+     "offset": -3.140067
+    },
+    {
+     "slot": "F06",
+     "plane": "Q",
+     "vertices": [
+      6,
+      3,
+      5,
+      7
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "offset": -4.6437
+    }
+   ],
+   "edges": [
+    {
+     "slot": "S01-02",
+     "a": 0,
+     "b": 1,
+     "length": 7.005419,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S01-03",
+     "a": 0,
+     "b": 2,
+     "length": 4.468402,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S01-07",
+     "a": 0,
+     "b": 6,
+     "length": 3.574722,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S02-05",
+     "a": 1,
+     "b": 4,
+     "length": 5.472653,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F03",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S02-08",
+     "a": 1,
+     "b": 7,
+     "length": 3.791565,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F04",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S03-04",
+     "a": 2,
+     "b": 3,
+     "length": 3.0958,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F02"
+     ]
+    },
+    {
+     "slot": "S03-05",
+     "a": 2,
+     "b": 4,
+     "length": 3.845781,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S04-06",
+     "a": 3,
+     "b": 5,
+     "length": 3.845781,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S04-07",
+     "a": 3,
+     "b": 6,
+     "length": 2.681041,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S05-06",
+     "a": 4,
+     "b": 5,
+     "length": 3.0958,
+     "dihedralDeg": 125.3,
+     "faces": [
+      "F01",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S06-08",
+     "a": 5,
+     "b": 7,
+     "length": 3.283592,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F05",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S07-08",
+     "a": 6,
+     "b": 7,
+     "length": 5.741564,
+     "dihedralDeg": 120.0,
+     "faces": [
+      "F04",
+      "F06"
+     ]
+    }
+   ],
+   "corners": [
+    {
+     "slot": "J01",
+     "vertex": 0,
+     "jointType": "J02"
+    },
+    {
+     "slot": "J02",
+     "vertex": 1,
+     "jointType": "J07"
+    },
+    {
+     "slot": "J03",
+     "vertex": 2,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J04",
+     "vertex": 3,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J05",
+     "vertex": 4,
+     "jointType": "J04"
+    },
+    {
+     "slot": "J06",
+     "vertex": 5,
+     "jointType": "J04"
+    },
+    {
+     "slot": "J07",
+     "vertex": 6,
+     "jointType": "J05"
+    },
+    {
+     "slot": "J08",
+     "vertex": 7,
+     "jointType": "J09"
+    }
+   ]
+  },
+  {
+   "id": "WEI",
+   "twinOf": "CHI",
+   "half": "A",
+   "volume": 27.8736,
+   "mesh": "solidcraft/pieces/WEI.stl",
+   "vertices": [
+    [
+     4.468402,
+     10.8512,
+     -0.0
+    ],
+    [
+     4.468402,
+     10.8512,
+     4.6437
+    ],
+    [
+     4.468402,
+     7.005419,
+     -0.0
+    ],
+    [
+     4.468402,
+     7.005419,
+     4.6437
+    ],
+    [
+     1.787361,
+     10.8512,
+     4.6437
+    ],
+    [
+     1.787361,
+     5.109636,
+     4.6437
+    ]
+   ],
+   "faces": [
+    {
+     "slot": "F01",
+     "plane": "xa",
+     "vertices": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "offset": 4.468402
+    },
+    {
+     "slot": "F02",
+     "plane": "yL",
+     "vertices": [
+      1,
+      0,
+      4
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "offset": 10.8512
+    },
+    {
+     "slot": "F03",
+     "plane": "P2",
+     "vertices": [
+      4,
+      0,
+      2,
+      5
+     ],
+     "normal": [
+      -0.866025,
+      0.0,
+      -0.5
+     ],
+     "offset": -3.86975
+    },
+    {
+     "slot": "F04",
+     "plane": "P5",
+     "vertices": [
+      5,
+      2,
+      3
+     ],
+     "normal": [
+      0.57735,
+      -0.816497,
+      0.0
+     ],
+     "offset": -3.140067
+    },
+    {
+     "slot": "F05",
+     "plane": "Q",
+     "vertices": [
+      5,
+      3,
+      1,
+      4
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset": 4.6437
+    }
+   ],
+   "edges": [
+    {
+     "slot": "S01-02",
+     "a": 0,
+     "b": 1,
+     "length": 4.6437,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F02"
+     ]
+    },
+    {
+     "slot": "S01-03",
+     "a": 0,
+     "b": 2,
+     "length": 3.845781,
+     "dihedralDeg": 30.0,
+     "faces": [
+      "F01",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S01-05",
+     "a": 0,
+     "b": 4,
+     "length": 5.362083,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S02-04",
+     "a": 1,
+     "b": 3,
+     "length": 3.845781,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S02-05",
+     "a": 1,
+     "b": 4,
+     "length": 2.681041,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S03-04",
+     "a": 2,
+     "b": 3,
+     "length": 4.6437,
+     "dihedralDeg": 125.3,
+     "faces": [
+      "F01",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S03-06",
+     "a": 2,
+     "b": 5,
+     "length": 5.687348,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S04-06",
+     "a": 3,
+     "b": 5,
+     "length": 3.283592,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F04",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S05-06",
+     "a": 4,
+     "b": 5,
+     "length": 5.741564,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F05"
+     ]
+    }
+   ],
+   "corners": [
+    {
+     "slot": "J01",
+     "vertex": 0,
+     "jointType": "J06"
+    },
+    {
+     "slot": "J02",
+     "vertex": 1,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J03",
+     "vertex": 2,
+     "jointType": "J13"
+    },
+    {
+     "slot": "J04",
+     "vertex": 3,
+     "jointType": "J04"
+    },
+    {
+     "slot": "J05",
+     "vertex": 4,
+     "jointType": "J02"
+    },
+    {
+     "slot": "J06",
+     "vertex": 5,
+     "jointType": "J07"
+    }
+   ]
+  },
+  {
+   "id": "SAM",
+   "twinOf": "ESA",
+   "half": "B",
+   "volume": 63.2483,
+   "mesh": "solidcraft/pieces/SAM.stl",
+   "vertices": [
+    [
+     8.936805,
+     -0.0,
+     7.7395
+    ],
+    [
+     8.936805,
+     3.845781,
+     7.7395
+    ],
+    [
+     4.468402,
+     -0.0,
+     7.7395
+    ],
+    [
+     4.468402,
+     -0.0,
+     4.6437
+    ],
+    [
+     4.468402,
+     7.005419,
+     7.7395
+    ],
+    [
+     4.468402,
+     7.005419,
+     4.6437
+    ],
+    [
+     7.149444,
+     -0.0,
+     4.6437
+    ],
+    [
+     7.149444,
+     5.109636,
+     4.6437
+    ]
+   ],
+   "faces": [
+    {
+     "slot": "F01",
+     "plane": "xa'",
+     "vertices": [
+      3,
+      2,
+      4,
+      5
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "offset": -4.468402
+    },
+    {
+     "slot": "F02",
+     "plane": "y0'",
+     "vertices": [
+      3,
+      6,
+      0,
+      2
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "offset": 0.0
+    },
+    {
+     "slot": "F03",
+     "plane": "zb'",
+     "vertices": [
+      2,
+      0,
+      1,
+      4
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset": 7.7395
+    },
+    {
+     "slot": "F04",
+     "plane": "P2'",
+     "vertices": [
+      7,
+      1,
+      0,
+      6
+     ],
+     "normal": [
+      0.866025,
+      0.0,
+      -0.5
+     ],
+     "offset": 3.86975
+    },
+    {
+     "slot": "F05",
+     "plane": "P5'",
+     "vertices": [
+      4,
+      1,
+      7,
+      5
+     ],
+     "normal": [
+      0.57735,
+      0.816497,
+      -0.0
+     ],
+     "offset": 8.299734
+    },
+    {
+     "slot": "F06",
+     "plane": "Q'",
+     "vertices": [
+      7,
+      6,
+      3,
+      5
+     ],
+     "normal": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "offset": -4.6437
+    }
+   ],
+   "edges": [
+    {
+     "slot": "S01-02",
+     "a": 0,
+     "b": 1,
+     "length": 3.845781,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S01-03",
+     "a": 0,
+     "b": 2,
+     "length": 4.468402,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S01-07",
+     "a": 0,
+     "b": 6,
+     "length": 3.574722,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S02-05",
+     "a": 1,
+     "b": 4,
+     "length": 5.472653,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F03",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S02-08",
+     "a": 1,
+     "b": 7,
+     "length": 3.791565,
+     "dihedralDeg": 120.0,
+     "faces": [
+      "F04",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S03-04",
+     "a": 2,
+     "b": 3,
+     "length": 3.0958,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F02"
+     ]
+    },
+    {
+     "slot": "S03-05",
+     "a": 2,
+     "b": 4,
+     "length": 7.005419,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S04-06",
+     "a": 3,
+     "b": 5,
+     "length": 7.005419,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S04-07",
+     "a": 3,
+     "b": 6,
+     "length": 2.681041,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S05-06",
+     "a": 4,
+     "b": 5,
+     "length": 3.0958,
+     "dihedralDeg": 54.7,
+     "faces": [
+      "F01",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S06-08",
+     "a": 5,
+     "b": 7,
+     "length": 3.283592,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F05",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S07-08",
+     "a": 6,
+     "b": 7,
+     "length": 5.109636,
+     "dihedralDeg": 120.0,
+     "faces": [
+      "F04",
+      "F06"
+     ]
+    }
+   ],
+   "corners": [
+    {
+     "slot": "J01",
+     "vertex": 0,
+     "jointType": "J02"
+    },
+    {
+     "slot": "J02",
+     "vertex": 1,
+     "jointType": "J09"
+    },
+    {
+     "slot": "J03",
+     "vertex": 2,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J04",
+     "vertex": 3,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J05",
+     "vertex": 4,
+     "jointType": "J03"
+    },
+    {
+     "slot": "J06",
+     "vertex": 5,
+     "jointType": "J03"
+    },
+    {
+     "slot": "J07",
+     "vertex": 6,
+     "jointType": "J05"
+    },
+    {
+     "slot": "J08",
+     "vertex": 7,
+     "jointType": "J10"
+    }
+   ]
+  },
+  {
+   "id": "LEX",
+   "twinOf": "FLO",
+   "half": "B",
+   "volume": 39.6748,
+   "mesh": "solidcraft/pieces/LEX.stl",
+   "vertices": [
+    [
+     4.468402,
+     -0.0,
+     -0.0
+    ],
+    [
+     4.468402,
+     -0.0,
+     4.6437
+    ],
+    [
+     4.468402,
+     7.005419,
+     -0.0
+    ],
+    [
+     4.468402,
+     7.005419,
+     4.6437
+    ],
+    [
+     7.149444,
+     -0.0,
+     4.6437
+    ],
+    [
+     7.149444,
+     5.109636,
+     4.6437
+    ]
+   ],
+   "faces": [
+    {
+     "slot": "F01",
+     "plane": "xa'",
+     "vertices": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "offset": -4.468402
+    },
+    {
+     "slot": "F02",
+     "plane": "y0'",
+     "vertices": [
+      1,
+      0,
+      4
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "offset": 0.0
+    },
+    {
+     "slot": "F03",
+     "plane": "P2'",
+     "vertices": [
+      5,
+      4,
+      0,
+      2
+     ],
+     "normal": [
+      0.866025,
+      0.0,
+      -0.5
+     ],
+     "offset": 3.86975
+    },
+    {
+     "slot": "F04",
+     "plane": "P5'",
+     "vertices": [
+      5,
+      2,
+      3
+     ],
+     "normal": [
+      0.57735,
+      0.816497,
+      0.0
+     ],
+     "offset": 8.299734
+    },
+    {
+     "slot": "F05",
+     "plane": "Q'",
+     "vertices": [
+      3,
+      1,
+      4,
+      5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset": 4.6437
+    }
+   ],
+   "edges": [
+    {
+     "slot": "S01-02",
+     "a": 0,
+     "b": 1,
+     "length": 4.6437,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F02"
+     ]
+    },
+    {
+     "slot": "S01-03",
+     "a": 0,
+     "b": 2,
+     "length": 7.005419,
+     "dihedralDeg": 30.0,
+     "faces": [
+      "F01",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S01-05",
+     "a": 0,
+     "b": 4,
+     "length": 5.362083,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S02-04",
+     "a": 1,
+     "b": 3,
+     "length": 7.005419,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S02-05",
+     "a": 1,
+     "b": 4,
+     "length": 2.681041,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S03-04",
+     "a": 2,
+     "b": 3,
+     "length": 4.6437,
+     "dihedralDeg": 54.7,
+     "faces": [
+      "F01",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S03-06",
+     "a": 2,
+     "b": 5,
+     "length": 5.687348,
+     "dihedralDeg": 120.0,
+     "faces": [
+      "F03",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S04-06",
+     "a": 3,
+     "b": 5,
+     "length": 3.283592,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F04",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S05-06",
+     "a": 4,
+     "b": 5,
+     "length": 5.109636,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F05"
+     ]
+    }
+   ],
+   "corners": [
+    {
+     "slot": "J01",
+     "vertex": 0,
+     "jointType": "J06"
+    },
+    {
+     "slot": "J02",
+     "vertex": 1,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J03",
+     "vertex": 2,
+     "jointType": "J12"
+    },
+    {
+     "slot": "J04",
+     "vertex": 3,
+     "jointType": "J03"
+    },
+    {
+     "slot": "J05",
+     "vertex": 4,
+     "jointType": "J02"
+    },
+    {
+     "slot": "J06",
+     "vertex": 5,
+     "jointType": "J09"
+    }
+   ]
+  },
+  {
+   "id": "OSO",
+   "twinOf": "OMO",
+   "half": "B",
+   "volume": 56.8378,
+   "mesh": "solidcraft/pieces/OSO.stl",
+   "vertices": [
+    [
+     8.936805,
+     10.8512,
+     7.7395
+    ],
+    [
+     8.936805,
+     3.845781,
+     7.7395
+    ],
+    [
+     4.468402,
+     10.8512,
+     7.7395
+    ],
+    [
+     4.468402,
+     10.8512,
+     4.6437
+    ],
+    [
+     4.468402,
+     7.005419,
+     7.7395
+    ],
+    [
+     4.468402,
+     7.005419,
+     4.6437
+    ],
+    [
+     7.149444,
+     10.8512,
+     4.6437
+    ],
+    [
+     7.149444,
+     5.109636,
+     4.6437
+    ]
+   ],
+   "faces": [
+    {
+     "slot": "F01",
+     "plane": "xa'",
+     "vertices": [
+      5,
+      4,
+      2,
+      3
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "offset": -4.468402
+    },
+    {
+     "slot": "F02",
+     "plane": "yL'",
+     "vertices": [
+      2,
+      0,
+      6,
+      3
+     ],
+     "normal": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "offset": 10.8512
+    },
+    {
+     "slot": "F03",
+     "plane": "zb'",
+     "vertices": [
+      1,
+      0,
+      2,
+      4
+     ],
+     "normal": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "offset": 7.7395
+    },
+    {
+     "slot": "F04",
+     "plane": "P2'",
+     "vertices": [
+      7,
+      6,
+      0,
+      1
+     ],
+     "normal": [
+      0.866025,
+      0.0,
+      -0.5
+     ],
+     "offset": 3.86975
+    },
+    {
+     "slot": "F05",
+     "plane": "P5'",
+     "vertices": [
+      5,
+      7,
+      1,
+      4
+     ],
+     "normal": [
+      -0.57735,
+      -0.816497,
+      0.0
+     ],
+     "offset": -8.299734
+    },
+    {
+     "slot": "F06",
+     "plane": "Q'",
+     "vertices": [
+      7,
+      5,
+      3,
+      6
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "offset": -4.6437
+    }
+   ],
+   "edges": [
+    {
+     "slot": "S01-02",
+     "a": 0,
+     "b": 1,
+     "length": 7.005419,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S01-03",
+     "a": 0,
+     "b": 2,
+     "length": 4.468402,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S01-07",
+     "a": 0,
+     "b": 6,
+     "length": 3.574722,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S02-05",
+     "a": 1,
+     "b": 4,
+     "length": 5.472653,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F03",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S02-08",
+     "a": 1,
+     "b": 7,
+     "length": 3.791565,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F04",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S03-04",
+     "a": 2,
+     "b": 3,
+     "length": 3.0958,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F02"
+     ]
+    },
+    {
+     "slot": "S03-05",
+     "a": 2,
+     "b": 4,
+     "length": 3.845781,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S04-06",
+     "a": 3,
+     "b": 5,
+     "length": 3.845781,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S04-07",
+     "a": 3,
+     "b": 6,
+     "length": 2.681041,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S05-06",
+     "a": 4,
+     "b": 5,
+     "length": 3.0958,
+     "dihedralDeg": 125.3,
+     "faces": [
+      "F01",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S06-08",
+     "a": 5,
+     "b": 7,
+     "length": 3.283592,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F05",
+      "F06"
+     ]
+    },
+    {
+     "slot": "S07-08",
+     "a": 6,
+     "b": 7,
+     "length": 5.741564,
+     "dihedralDeg": 120.0,
+     "faces": [
+      "F04",
+      "F06"
+     ]
+    }
+   ],
+   "corners": [
+    {
+     "slot": "J01",
+     "vertex": 0,
+     "jointType": "J02"
+    },
+    {
+     "slot": "J02",
+     "vertex": 1,
+     "jointType": "J07"
+    },
+    {
+     "slot": "J03",
+     "vertex": 2,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J04",
+     "vertex": 3,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J05",
+     "vertex": 4,
+     "jointType": "J04"
+    },
+    {
+     "slot": "J06",
+     "vertex": 5,
+     "jointType": "J04"
+    },
+    {
+     "slot": "J07",
+     "vertex": 6,
+     "jointType": "J05"
+    },
+    {
+     "slot": "J08",
+     "vertex": 7,
+     "jointType": "J08"
+    }
+   ]
+  },
+  {
+   "id": "CHI",
+   "twinOf": "WEI",
+   "half": "B",
+   "volume": 27.8736,
+   "mesh": "solidcraft/pieces/CHI.stl",
+   "vertices": [
+    [
+     4.468402,
+     10.8512,
+     -0.0
+    ],
+    [
+     4.468402,
+     10.8512,
+     4.6437
+    ],
+    [
+     4.468402,
+     7.005419,
+     -0.0
+    ],
+    [
+     4.468402,
+     7.005419,
+     4.6437
+    ],
+    [
+     7.149444,
+     10.8512,
+     4.6437
+    ],
+    [
+     7.149444,
+     5.109636,
+     4.6437
+    ]
+   ],
+   "faces": [
+    {
+     "slot": "F01",
+     "plane": "xa'",
+     "vertices": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "offset": -4.468402
+    },
+    {
+     "slot": "F02",
+     "plane": "yL'",
+     "vertices": [
+      4,
+      0,
+      1
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "offset": 10.8512
+    },
+    {
+     "slot": "F03",
+     "plane": "P2'",
+     "vertices": [
+      5,
+      2,
+      0,
+      4
+     ],
+     "normal": [
+      0.866025,
+      0.0,
+      -0.5
+     ],
+     "offset": 3.86975
+    },
+    {
+     "slot": "F04",
+     "plane": "P5'",
+     "vertices": [
+      3,
+      2,
+      5
+     ],
+     "normal": [
+      -0.57735,
+      -0.816497,
+      -0.0
+     ],
+     "offset": -8.299734
+    },
+    {
+     "slot": "F05",
+     "plane": "Q'",
+     "vertices": [
+      4,
+      1,
+      3,
+      5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "offset": 4.6437
+    }
+   ],
+   "edges": [
+    {
+     "slot": "S01-02",
+     "a": 0,
+     "b": 1,
+     "length": 4.6437,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F02"
+     ]
+    },
+    {
+     "slot": "S01-03",
+     "a": 0,
+     "b": 2,
+     "length": 3.845781,
+     "dihedralDeg": 30.0,
+     "faces": [
+      "F01",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S01-05",
+     "a": 0,
+     "b": 4,
+     "length": 5.362083,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F03"
+     ]
+    },
+    {
+     "slot": "S02-04",
+     "a": 1,
+     "b": 3,
+     "length": 3.845781,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F01",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S02-05",
+     "a": 1,
+     "b": 4,
+     "length": 2.681041,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F02",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S03-04",
+     "a": 2,
+     "b": 3,
+     "length": 4.6437,
+     "dihedralDeg": 125.3,
+     "faces": [
+      "F01",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S03-06",
+     "a": 2,
+     "b": 5,
+     "length": 5.687348,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F04"
+     ]
+    },
+    {
+     "slot": "S04-06",
+     "a": 3,
+     "b": 5,
+     "length": 3.283592,
+     "dihedralDeg": 90.0,
+     "faces": [
+      "F04",
+      "F05"
+     ]
+    },
+    {
+     "slot": "S05-06",
+     "a": 4,
+     "b": 5,
+     "length": 5.741564,
+     "dihedralDeg": 60.0,
+     "faces": [
+      "F03",
+      "F05"
+     ]
+    }
+   ],
+   "corners": [
+    {
+     "slot": "J01",
+     "vertex": 0,
+     "jointType": "J06"
+    },
+    {
+     "slot": "J02",
+     "vertex": 1,
+     "jointType": "J01"
+    },
+    {
+     "slot": "J03",
+     "vertex": 2,
+     "jointType": "J14"
+    },
+    {
+     "slot": "J04",
+     "vertex": 3,
+     "jointType": "J04"
+    },
+    {
+     "slot": "J05",
+     "vertex": 4,
+     "jointType": "J02"
+    },
+    {
+     "slot": "J06",
+     "vertex": 5,
+     "jointType": "J07"
+    }
+   ]
+  }
+ ],
+ "podContacts": [
+  {
+   "a": "ESA.F06",
+   "b": "FLO.F05",
+   "area": 16.2405
+  },
+  {
+   "a": "ESA.F05",
+   "b": "OMO.F05",
+   "area": 13.5538
+  },
+  {
+   "a": "ESA.F01",
+   "b": "SAM.F01",
+   "area": 21.6874
+  },
+  {
+   "a": "FLO.F04",
+   "b": "WEI.F04",
+   "area": 7.624
+  },
+  {
+   "a": "FLO.F01",
+   "b": "LEX.F01",
+   "area": 32.5311
+  },
+  {
+   "a": "OMO.F06",
+   "b": "WEI.F05",
+   "area": 12.852
+  },
+  {
+   "a": "OMO.F01",
+   "b": "OSO.F01",
+   "area": 11.9058
+  },
+  {
+   "a": "WEI.F01",
+   "b": "CHI.F01",
+   "area": 17.8587
+  },
+  {
+   "a": "SAM.F06",
+   "b": "LEX.F05",
+   "area": 16.2405
+  },
+  {
+   "a": "SAM.F05",
+   "b": "OSO.F05",
+   "area": 13.5538
+  },
+  {
+   "a": "LEX.F04",
+   "b": "CHI.F04",
+   "area": 7.624
+  },
+  {
+   "a": "OSO.F06",
+   "b": "CHI.F05",
+   "area": 12.852
+  }
+ ],
+ "podExteriorFaces": [
+  "ESA.F02",
+  "ESA.F03",
+  "ESA.F04",
+  "FLO.F02",
+  "FLO.F03",
+  "OMO.F02",
+  "OMO.F03",
+  "OMO.F04",
+  "WEI.F02",
+  "WEI.F03",
+  "SAM.F02",
+  "SAM.F03",
+  "SAM.F04",
+  "LEX.F02",
+  "LEX.F03",
+  "OSO.F02",
+  "OSO.F03",
+  "OSO.F04",
+  "CHI.F02",
+  "CHI.F03"
+ ],
+ "house": {
+  "pieces": [
+   "ESA",
+   "SAM"
+  ],
+  "note": "the white house forms where two rings meet: ESA, SAM, ESA, SAM"
+ }
+}
