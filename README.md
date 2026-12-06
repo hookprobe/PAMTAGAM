@@ -1,4 +1,4 @@
-# crystallum-reticulatum: PAMTAGAM
+# PAMTAGAM
 
 PAMTAGAM has 8 pieces in twin pairs: ESA/SAM (body), OSO/OMO (legs), CHI/WEI (wings) and FLO/LEX (supports). Together they tile space as a honeycomb of homes and apartment complexes. This repository holds:
 
