@@ -128,15 +128,13 @@ The CAD is built and checked in [SolidCraft](https://solidcraft.io). The models 
 
 ## Licence
 
-PAMTAGAM is **source-available and free for personal, educational and research use**. It is not open source. It is published under the **PAMTAGAM Personal, Educational & Research Licence 1.1** ([LICENSE](LICENSE), see also [NOTICE](NOTICE)), which covers the code, the CAD models, the print files, the game and the documentation.
+PAMTAGAM is **source-available and free for personal, educational and research use**. It is not open source. It is published under the **PAMTAGAM Personal, Educational & Research Licence 1.1** ([LICENSE](LICENSE), see also [NOTICE](NOTICE)), which covers the code, the generator and SolidCraft scripts, the CAD and print files, the game and the documentation.
 
 - **At home:** run it, play it, study it, 3D-print it for yourself and change your own private copy.
-- **In education and research:** schools, universities, museums and public institutions may use it free of charge, and may give unchanged official copies to their own students and staff.
+- **In education and research:** schools, universities, museums and public institutions may use it free of charge, and may give unchanged official copies to their own students and staff, together with the `Required Notice:` line from [NOTICE](NOTICE).
 - **Contributing:** you may fork this repository on GitHub to prepare a fix or improvement and send it back as a pull request.
 - **Not allowed:** sharing or publishing changed versions or generated model files, and selling objects made from the designs.
 - **Commercial use needs a licence:** manufacturing, kit sales, architectural builds, paid training or commercial products. See [COMMERCIAL.md](COMMERCIAL.md).
-
-The licence text is under legal review and may be replaced by a later version.
 
 **Trademarks:** the licence covers the files, not the names. "PAMTAGAM" and the logo, and the registered HOMEPOD trademark (OSIM no. 155531), are not licensed for use as a brand. You can build the designs for yourself; the names are not yours to use on a product.
 
