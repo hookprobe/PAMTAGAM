@@ -59,6 +59,18 @@ Pods tile space like a crystal, with no gaps and no overlaps:
 </tr>
 </table>
 
+## 🎥 Watch
+
+<table>
+<tr><th>PAMTAGAM / Homepod, presented by Andrei Toma (in Romanian 🇷🇴)</th><th>Andrei Toma, CEO Homepod, 1 June 2018</th></tr>
+<tr>
+<td align="center"><a href="https://www.youtube.com/watch?v=ZUwPGWM_SR0"><img src="https://img.youtube.com/vi/ZUwPGWM_SR0/hqdefault.jpg" height="220" alt="Video in Romanian"></a></td>
+<td align="center"><a href="https://www.youtube.com/watch?v=6lc-ZqaM0ns"><img src="https://img.youtube.com/vi/6lc-ZqaM0ns/hqdefault.jpg" height="220" alt="Andrei Toma, CEO Homepod, 1 June 2018"></a></td>
+</tr>
+</table>
+
+YouTube can add English subtitles: open the video, then **⚙️ Settings → Subtitles/CC → Auto-translate → English**.
+
 ## The story so far
 
 | Year | Milestone |
@@ -144,6 +156,7 @@ Every donation goes into test prints, safety testing, the game and the first ful
 6. "London Based Startup Takes Invisible Armour Technology to Property Developers at UK's Largest Innovation Event", about 2015. https://freepress.quora.com/London-Based-Startup-Takes-Invisible-Armour-Technology-to-Property-Developers-at-UKs-Largest-Innovation-Event
 7. EuroInvent 2016 catalogue, Iași, 21 May 2016: "CRYSTALLUM RETICULATUM (CR)". http://www.euroinvent.org/cat/e2016.pdf
 8. OSIM trademark register: HOMEPOD, no. 155531 (classes 37 and 42). https://api.osim.ro:8443/tm-registry/detail/trademark.htm?idappli=Y14476
+9. Andrei Toma presents Homepod. Video, in Romanian. https://www.youtube.com/watch?v=ZUwPGWM_SR0
 
 <div align="center">
 
